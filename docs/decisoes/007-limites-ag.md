@@ -1,6 +1,6 @@
 # 007 – Limites dos genes do AG
 
-- **Status:** decidida (aprovada em 27/11/2026), a confirmar com a equipe
+- **Status:** decidida
 - **Afeta:** espaço de busca do AG e confiabilidade das recomendações
 
 ---
@@ -42,7 +42,8 @@ Variação típica de um dia em relação à média da própria pessoa
 | Atividade                  |    ≥ 0 kcal   |      −14% a +14%        |
 | Horário da última refeição |    0 a 24 h   | −9% a +10% (dp ≈ 1,2 h) |
 
-Faixa observada - deve ser recalculada para apenas participantes de terino - (percentis 1 a 99), para referência:
+Faixa observada (percentis 1 a 99), para referência. 
+No código, recalcular só com os participantes de treino:
 
 - carboidrato: 82 a 500 g (o 500 é o teto do pré-processamento)
 - proteína: 35 a 226 g
@@ -96,7 +97,7 @@ da atividade (±14%) e equivale a cerca de ±3,9 h no horário da refeição.
    ou por participante.
 4. Regra de coerência entre D7, D8 e D9 (cada dia livre ou um plano
    que varia pouco entre os dias).
-5. A fibra usa os 40 participantes sem o 16 e o 19 (decisão 001).
+5. Regra para o hábito fora da faixa observada (interseção vazia)
 
 ---
 
@@ -106,7 +107,3 @@ da atividade (±14%) e equivale a cerca de ±3,9 h no horário da refeição.
 - [ ] Só ±X% do hábito
 - [ ] Só a faixa observada
 - [ ] Sem limites
-
-**Data:** 27/11/2026
-**Quem decidiu:** Laura
-**Confirmada com a equipe:** ainda não

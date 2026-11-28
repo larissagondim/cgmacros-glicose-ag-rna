@@ -1,6 +1,6 @@
 # 010 – Hábito de cada participante
 
-- **Status:** decidida (aprovada em 27/11/2026), a confirmar com a equipe
+- **Status:** decidida 
 - **Afeta:** limites do AG, cenário "habitual" e penalidades da fitness
 
 ---
@@ -58,8 +58,7 @@ e horário da última refeição.
 
 ## Pendências
 
-1. Dias atípicos: o teto de 500 g de carboidrato e a fibra dos
-   participantes 16 e 19 (decisão 001) afetam a média.
+1. Dias atípicos: o teto de 500 g de carboidrato afeta a média.
 2. Horário da última refeição: média simples (lanche depois da meia-noite
    já conta para o dia seguinte, por regra do pré-processamento).
 
@@ -71,7 +70,3 @@ e horário da última refeição.
 - [ ] Mediana de D1 a D6
 - [ ] Média de D4 a D6
 - [ ] Média de D1 a D9
-
-**Data:** 27/11/2026
-**Quem decidiu:** Laura
-**Confirmada com a equipe:** ainda não

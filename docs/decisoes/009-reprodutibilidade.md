@@ -1,6 +1,6 @@
 # 009 – Reprodutibilidade: sementes fixas e várias repetições
 
-- **Status:** decidida (aprovada em 27/11/2026), a confirmar com a equipe
+- **Status:** decidida 
 - **Afeta:** treino da RNA, execuções do AG e forma de reportar os resultados
 
 ---
@@ -17,7 +17,7 @@
 
 ## Por que
 
-- Com cerca de 290 exemplos, uma rede treinada com uma única semente
+- Com cerca de 280 exemplos, uma rede treinada com uma única semente
   pode parecer melhor ou pior do que é.
 - O AG também é aleatório: duas execuções do mesmo participante
   podem recomendar planos diferentes.
@@ -50,7 +50,7 @@
 
 **Repetir o conjunto inteiro com vários conjuntos de sementes**
 - Prós: mostra a variação do conjunto em si, não só das redes.
-- Contras: multiplica os treinos (de 210 para cerca de 630 com 3 conjuntos).
+- Contras: multiplica os treinos (de 200 para cerca de 600 com 3 conjuntos).
   Pode ficar como verificação extra, se sobrar tempo.
 
 ---
@@ -78,7 +78,3 @@
 - [x] Sementes fixas, várias repetições, média ± desvio
 - [ ] Uma semente só
 - [ ] Sementes aleatórias sem registro
-
-**Data:** 27/11/2026
-**Quem decidiu:** Laura
-**Confirmada com a equipe:** ainda não

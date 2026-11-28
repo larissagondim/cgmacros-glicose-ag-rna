@@ -1,6 +1,6 @@
 # 005 – Baselines e métricas da RNA
 
-- **Status:** decidida (aprovada em 27/11/2026), a confirmar com a equipe
+- **Status:** decidida 
 - **Afeta:** avaliação da RNA e escolha entre 2 e 3 dias anteriores
 
 ---
@@ -38,7 +38,7 @@ Erro da persistência (MAE, mg/dL):
 
 - D3 a D9 são as linhas da versão com 2 dias anteriores;
   D4 a D9, as da versão com 3 dias (e as comuns às duas).
-- Os "40 participantes" valem se a decisão 001 excluir o 16 e o 19.
+- Os 40 participantes valem pela decisão 001. As linhas de 42 ficam só como referência
 
 ---
 
@@ -90,7 +90,7 @@ Erro da persistência (MAE, mg/dL):
 1. Critério de sucesso: por quanto a rede precisa vencer a persistência
    para ser considerada útil.
 2. Usar a regressão linear simples ou uma versão regularizada (Ridge),
-   já que há 19 a 23 entradas para cerca de 290 linhas.
+   já que há 12 a 14 entradas para cerca de 280 linhas.
 3. Como apresentar os resultados por grupo clínico.
 
 ---
@@ -101,7 +101,3 @@ Erro da persistência (MAE, mg/dL):
 - [ ] Comparar só com a média geral
 - [ ] Usar R²
 - [ ] Só MAE
-
-**Data:** 27/11/2026
-**Quem decidiu:** Laura
-**Confirmada com a equipe:** ainda não

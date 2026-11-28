@@ -1,6 +1,5 @@
 # Especificação para o código
 
-- **Data:** 28/11/2026
 - **Para:** quem for gerar o código da RNA, do AG e da avaliação
 - **Base:** decisões 001 a 012 (`docs/decisoes/`)
 
@@ -8,11 +7,12 @@
 
 ## 1. Como usar este documento
 
-- **Fixado:** decisões 002 a 010, aprovadas. Seguir como está.
+- **Fixado:** decisões 001 a 011. A 001 e a 011 foram decididas com a equipe;
+  as de 002 a 010 foram aprovadas. Seguir como está.
 - **Provisório:** valor sugerido só para destravar o código.
   Nada da seção 5 foi aprovado. Deixar tudo como constante no topo do código.
-- **Aberto:** 001, 011 e 012. O código deve funcionar com todas as opções
-  mudando só constantes.
+- **Aberto:** só a 012 (2 ou 3 dias anteriores). O código deve funcionar
+  com as duas opções mudando só `N_ANTERIORES`.
 
 ---
 
@@ -20,12 +20,12 @@
 
 Tabelas em `data/processed/`, lidas com `carregar_tabela(nome)` (`src/dados.py`).
 
-|     Tabela      | Linhas |             Conteúdo               |
+|     Tabela      | Linhas |            Conteúdo                |
 |-----------------|--------|------------------------------------|
-| `dias`          |  493   | um dia por linha, 42 participantes |
-| `blocos_d1_d9`  |  378   | D1 a D9 de cada participante       |
-| `dataset_rna_2` |  294   | treino da rede, 2 dias anteriores  |
-| `dataset_rna_3` |  252   | treino da rede, 3 dias anteriores  |
+| `dias`          |   493  | um dia por linha, 42 participantes |
+| `blocos_d1_d9`  |   378  | D1 a D9 de cada participante       |
+| `dataset_rna_2` |   294  | treino da rede, 2 dias anteriores  |
+| `dataset_rna_3` |   252  | treino da rede, 3 dias anteriores  |
 
 Colunas (nomes exatos):
 
@@ -44,19 +44,20 @@ Colunas (nomes exatos):
 - **Unidades:** glicose em mg/dL; macronutrientes em g; `atividade` em kcal;
   horário em horas decimais (20,8 = 20h48).
 
-Os números de linhas valem para 42 participantes. Com 40 (sem 16 e 19):
-`dias` 470, `blocos` 360, `dataset_rna_2` 280, `dataset_rna_3` 240.
+Os arquivos têm 42 participantes. O código filtra `EXCLUIR_FIBRA` (16 e 19)
+e trabalha com 40. Depois do filtro: `dias` 470, `blocos` 360,
+`dataset_rna_2` 280, `dataset_rna_3` 240.
 
 ---
 
 ## 3. Constantes (nomes sugeridos, em `src/dados.py`)
 
-|    Constante      |   Valor inicial   | Observação                            |
-|-------------------|-------------------|---------------------------------------|
-| `EXCLUIR_FIBRA`   |        `[]`       | decisão 001; testar também `[16, 19]` |
-| `SEMENTES`        | `[0, 1, 2, 3, 4]` | decisões 002 e 009                    |
-| `N_ANTERIORES`    |        `2`        | decisão 012                           |
-| `ENTRADA_GLICOSE` | `['glic_media']`  | decisão 011, opção a)                 |
+|      Constante       |   Valor inicial   |          Observação                     |
+|----------------------|-------------------|-----------------------------------------|
+| `EXCLUIR_FIBRA`      | `[16, 19]`        | decisão 001; testar também `[]`         |
+| `SEMENTES`           | `[0, 1, 2, 3, 4]` | decisões 002 e 009                      |
+| `N_ANTERIORES`       | `2`               | provisório; decisão 012 aberta (2 ou 3) |
+| `ENTRADA_GLICOSE`    | `['glic_media']`  | decisão 011 (decidida)                  |
 
 - Todo o código filtra `pid` com `EXCLUIR_FIBRA` logo depois de carregar.
   Filtrar as linhas dá o mesmo resultado de reprocessar sem esses participantes.
@@ -66,31 +67,33 @@ Os números de linhas valem para 42 participantes. Com 40 (sem 16 e 19):
 
 ## 4. Decisões fixadas
 
-|         Item            |                    Valor                      | Decisão  |
-|-------------------------|-----------------------------------------------|----------|
-| Alvo                    | `glic_media` do dia                           |   003    |
-| Modelo                  | `MLPRegressor` em conjunto de sementes        |   002    |
-| Validação               | `LeaveOneGroupOut` por `pid`                  |   004    |
-| Normalização            | `StandardScaler` no `Pipeline`, só treino     |   004    |
-| Baselines               | persistência e regressão linear               |   005    |
-| Métricas                | MAE (principal), RMSE                         |   005    |
-| Comparação 1, 2, 3 dias | linhas D4 a D9                                | 005, 012 |
-| Efeito do plano         | previsto recomendado − previsto habitual      |   006    |
-| Hábito                  | média de D1 a D6 de cada variável             |   010    |
-| Genes                   | 18 reais: `COMPORTAMENTO` × D7 a D9           |   008    |
-| Operadores do AG        | torneio, elitismo, aritmético, gaussiana      |   008    |
-| Fitness                 | **minimizar** o D9 previsto, mais penalidades | 003, 008 |
-| Limites                 | ±X% do hábito ∩ faixa observada ∩ física      |   007    |
-| Sementes                | fixas, várias, média ± desvio                 |   009    |
+| Item                  |                 Valor                         | Decisão  |
+|-----------------------|-----------------------------------------------|----------|
+| Participantes         | 40, sem o 16 e o 19                           |   001    |
+| Entrada de glicose    | só `glic_media` dos dias anteriores           |   011    |
+| Alvo                  | `glic_media` do dia                           |   003    |
+| Modelo                | `MLPRegressor` em conjunto de sementes        |   002    |
+| Validação             | `LeaveOneGroupOut` por `pid`                  |   004    |
+| Normalização          | `StandardScaler` no `Pipeline`, só treino     |   004    |
+| Baselines             | persistência e regressão linear               |   005    |
+| Métricas              | MAE (principal), RMSE                         |   005    |
+| Comparação 2 e 3 dias | linhas D4 a D9                                | 005, 012 |
+| Efeito do plano       | previsto recomendado − previsto habitual      |   006    |
+| Hábito                | média de D1 a D6 de cada variável             |   010    |
+| Genes                 | 18 reais: `COMPORTAMENTO` × D7 a D9           |   008    |
+| Operadores do AG      | torneio, elitismo, aritmético, gaussiana      |   008    |
+| Fitness               | **minimizar** o D9 previsto, mais penalidades | 003, 008 |
+| Limites               | ±X% do hábito ∩ faixa observada ∩ física      |   007    |
+| Sementes              | fixas, várias, média ± desvio                 |   009    |
 
 ---
 
 ## 5. Valores provisórios (a confirmar)
 
-|       Parâmetro      |              Valor provisório                        | Pendência |
+|        Parâmetro     |                Valor provisório                      | Pendência |
 |----------------------|------------------------------------------------------|-----------|
 | Rede                 | 1 camada oculta de 16, ReLU                          |    002    |
-| Treino               | `alpha=0.01`, `early_stopping=True`, `max_iter=1000` | 002, 004  |
+| Treino               | `alpha=0.01`, `early_stopping=True`, `max_iter=1000` |  002, 004 |
 | Alvo da rede         | valor direto (não a diferença)                       |    002    |
 | Regressão linear     | simples (`LinearRegression`)                         |    005    |
 | Critério de sucesso  | MAE menor que o da persistência                      |    005    |
@@ -103,21 +106,23 @@ Os números de linhas valem para 42 participantes. Com 40 (sem 16 e 19):
 | Parada               | número fixo de gerações                              |    008    |
 | Execuções do AG      | 1 por semente de `SEMENTES`                          |    009    |
 | Checagem do otimismo | regressão linear sem o participante                  |    006    |
-| Dias atípicos        | manter o teto de 500 g de carboidrato                | 001, 010  |
+| Dias atípicos        | manter o teto de 500 g de carboidrato                |    010    |
 
 X dos limites, por variável (provisório, baseado na variação diária típica):
 
-|       Variável         |              X              |
+|        Variável        |               X             |
 |------------------------|-----------------------------|
-| `carbs`                |             30%             |
-| `proteina`             |             50%             |
-| `gordura`              |             40%             |
-| `fibra`                |             60%             |
-| `atividade`            |             15%             |
+| `carbs`                |              30%            |
+| `proteina`             |              50%            |
+| `gordura`              |              40%            |
+| `fibra`                |              60%            |
+| `atividade`            |              15%            |
 | `hora_ultima_refeicao` | ±1,2 h (em horas, não em %) |
 
 Limites físicos: gramas e kcal ≥ 0; horário entre 0 e 24 h.
-Caso a tratar: hábito fora da faixa observada (interseção vazia).
+Caso a tratar (provisório): se a interseção dos limites for vazia, fixar o
+gene no valor da faixa observada mais próximo do hábito e registrar o `pid`
+e a variável. Não ocorre com 40 participantes e os valores provisórios.
 
 ---
 
@@ -131,7 +136,7 @@ Caso a tratar: hábito fora da faixa observada (interseção vazia).
 3. Prever as linhas do `pid` pela média das redes. Guardar o conjunto.
 4. Calcular MAE e RMSE geral e por `grupo`, com média ± desvio entre sementes.
 5. Calcular os baselines com a mesma validação e as mesmas linhas.
-6. Comparar 1, 2 e 3 dias nas linhas D4 a D9 (cruzar por `pid` e `data`).
+6. Comparar 2 e 3 dias nas linhas D4 a D9 (cruzar por `pid` e `data`).
 
 ### 6.2 Simulador do D9 (`src/ag.py`)
 

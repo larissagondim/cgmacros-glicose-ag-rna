@@ -1,7 +1,6 @@
 # 002 – Modelo da RNA: MLPRegressor em conjunto
 
-- **Status:** decidida (opção B), a confirmar com a equipe
-- **Data:** 27/11/2026
+- **Status:** decidida 
 - **Afeta:** notebook `03_rna`, modelos consultados pelo AG
 
 ---
@@ -18,7 +17,7 @@ foi feita por causa do prazo de 4 dias.
 
 ## Por que o conjunto, e não uma rede só
 
-- Com cerca de 290 exemplos, o resultado de uma rede muda bastante
+- Com cerca de 280 exemplos, o resultado de uma rede muda bastante
   de uma semente para outra.
 - A média de várias redes é mais estável e dá uma superfície mais suave para o AG.
 - O AG aproveita qualquer erro da rede. A discordância entre as redes
@@ -63,8 +62,8 @@ Com a validação deixando um participante de fora (decisão 004):
 | 42 participantes × 5 sementes |   210   |
 | 40 participantes × 5 sementes |   200   |
 
-- Cada treino é rápido (cerca de 290 linhas), então o custo total é de minutos.
-- O número de participantes depende da decisão 001 (fibra).
+- Cada treino é rápido (cerca de 280 linhas), então o custo total é de minutos.
+- 40 participantes: 200 treinos.
 - A explicação no relatório fica um pouco mais longa
   (rede + conjunto de sementes).
 
@@ -97,7 +96,3 @@ Com a validação deixando um participante de fora (decisão 004):
 - [ ] A – MLPRegressor simples
 - [ ] C – Gradient boosting
 - [ ] D – PyTorch ou Keras
-
-**Data:** 27/11/2026
-**Quem decidiu:** Laura
-**Confirmada com a equipe:** ainda não

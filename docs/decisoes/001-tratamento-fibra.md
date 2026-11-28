@@ -1,15 +1,17 @@
 # 001 – Fibra dos participantes 16 e 19
 
-- **Status:** proposta documentada, não aplicada (decisão final com a equipe)
-- **Data:** 27/11/2026
-- **Afeta:** pré-processamento (`src/dados.py` e notebook 02), depois RNA e AG
+- **Status:** decidida
+- **Afeta:** leitura dos dados (`src/dados.py`), RNA e AG
 
 ---
 
-## Decisão proposta
+## Decisão
 
-Excluir os participantes **16** e **19** (opção A).
+Excluir os participantes **16** e **19**.
 Resultado: 40 participantes e 360 dias bons.
+
+A exclusão é feita na leitura dos dados (constante `EXCLUIR_FIBRA`).
+As tabelas em `data/processed/` continuam com 42 participantes.
 
 ---
 
@@ -49,12 +51,12 @@ A fibra de `snack` e `dinner` desses dois participantes tem valores impossíveis
 
 ### Tamanho dos dados
 
-|                   |   Com    |    Sem   |
+|                   |   Com    |   Sem    |
 |-------------------|----------|----------|
-| Participantes     |   42     |    40    |
-| Dias bons         |   378    |    360   |
-| Exemplos (2 dias) |   294    |    280   |
-| Exemplos (3 dias) |   252    |    240   |
+| Participantes     |    42    |    40    |
+| Dias bons         |   378    |   360    |
+| Exemplos (2 dias) |   294    |   280    |
+| Exemplos (3 dias) |   252    |   240    |
 | Grupos*           | 14/14/14 | 13/13/14 |
 
 \*saudável / pré-diabetes / DM2
@@ -63,7 +65,7 @@ A fibra de `snack` e `dinner` desses dois participantes tem valores impossíveis
 
 |                |  Com  | Sem  |
 |----------------|-------|------|
-| Média (g/dia)  | 77,7  | 16,4 |
+| Média (g/dia)  |  77,7 | 16,4 |
 | Desvio padrão  | 338,6 |  9,1 |
 | Máximo (g/dia) | 3.321 |  58  |
 
@@ -75,8 +77,8 @@ A fibra de `snack` e `dinner` desses dois participantes tem valores impossíveis
 
 |             |  Com   |  Sem   |
 |-------------|--------|--------|
-| Fibra       | 0,013  | 0,076  |
-| Carboidrato | 0,163  | 0,165  |
+| Fibra       |  0,013 |  0,076 |
+| Carboidrato |  0,163 |  0,165 |
 | Atividade   | −0,254 | −0,256 |
 
 - A exclusão não muda os achados de carboidrato e atividade.
@@ -92,7 +94,7 @@ A fibra de `snack` e `dinner` desses dois participantes tem valores impossíveis
 
 ---
 
-## Alternativas
+## Alternativas descartadas
 
 **0. Manter como está**
 - Prós: não altera o pipeline.
@@ -129,17 +131,28 @@ A fibra de `snack` e `dinner` desses dois participantes tem valores impossíveis
 - Os outros macronutrientes desses dois não foram verificados.
 - É uma exclusão por qualidade do registro, não por cobertura do Dexcom.
   Deve aparecer no relatório como critério adicional.
-- Os números acima vêm das tabelas atuais, sem a RNA treinada.
+- Os números acima vêm das tabelas anteriores à RNA.
 
 ---
 
-## Pendências
+## Como aplicar
 
-1. Teste de sensibilidade, depois da RNA: treinar com e sem os dois.
-2. Conferir outros campos fora das faixas do dicionário
-   (ex.: refeição de 472 g de carboidrato no participante 21).
-3. Alinhar com a equipe.
-4. Atualizar `README.md` (raiz do projeto) e o relatório de pré-processamento (citam 42 participantes).
+Em `src/dados.py`:
+
+```python
+EXCLUIR_FIBRA = [16, 19]  # decisão 001
+```
+
+Logo depois de carregar cada tabela:
+
+```python
+df = df[~df['pid'].isin(EXCLUIR_FIBRA)]
+```
+
+- Filtrar as linhas dá o mesmo resultado de reprocessar sem os dois.
+  Não precisa rodar o notebook 02 de novo.
+- Com `EXCLUIR_FIBRA = []`, o código volta aos 42 participantes
+  (útil para o teste de sensibilidade).
 
 ---
 
@@ -151,33 +164,21 @@ A fibra de `snack` e `dinner` desses dois participantes tem valores impossíveis
 
 ---
 
-## Como aplicar (se a opção A for aprovada)
+## Pendências
 
-Em `src/dados.py`:
-
-```python
-EXCLUIR_FIBRA = [16, 19]  # decisão 001
-```
-
-No notebook 02, depois de calcular `validos`:
-
-```python
-validos = [p for p in validos if p not in EXCLUIR_FIBRA]
-```
-
-Depois, rodar o notebook inteiro e conferir os números da tabela de tamanho.
-As tabelas ficam fora do git: regenerar ou repassar para a equipe.
+1. Teste de sensibilidade, depois da RNA: treinar com `EXCLUIR_FIBRA = []`
+   e com `[16, 19]` e comparar o erro nos 40 participantes comuns.
+2. Conferir outros campos fora das faixas do dicionário
+   (ex.: refeição de 472 g de carboidrato no participante 21).
+3. Atualizar o `README.md` da raiz e o relatório de pré-processamento:
+   dizer que a exclusão é feita na leitura (40 participantes).
 
 ---
 
 ## Registro da decisão
 
-- [ ] A – excluir 16 e 19
+- [x] A – excluir 16 e 19
 - [ ] C – tirar a fibra
 - [ ] F1 – descartar refeições fora da faixa
 - [ ] F2 – só café da manhã e almoço
 - [ ] 0 – manter como está
-
-**Data:**
-**Quem decidiu:**
-**Justificativa final:**

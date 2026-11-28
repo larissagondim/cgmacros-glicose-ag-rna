@@ -1,6 +1,6 @@
 # 004 – Validação e normalização
 
-- **Status:** decidida (aprovada em 27/11/2026), a confirmar com a equipe
+- **Status:** decidida 
 - **Afeta:** treino da RNA, medida do erro e redes consultadas pelo AG
 
 ---
@@ -24,7 +24,7 @@ Cada participante tem assim um conjunto de redes treinado sem os dados dele.
   só por reconhecê-lo, e o erro pareceria menor do que é.
 - Um mesmo procedimento serve para medir o erro e para gerar
   as redes do AG, sem treino extra.
-- Com cerca de 290 exemplos, cada treino leva segundos.
+- Com cerca de 280 exemplos, cada treino leva segundos.
 - O `Pipeline` garante que a média e o desvio do teste nunca entram
   no cálculo da normalização.
 
@@ -33,7 +33,7 @@ Cada participante tem assim um conjunto de redes treinado sem os dados dele.
 ## Alternativas
 
 **GroupKFold com 5 grupos**
-- Prós: bem mais barato (5 treinos por semente em vez de 40 ou 42).
+- Prós: bem mais barato (5 treinos por semente em vez de 40).
   Cada participante também fica sem os próprios dados no modelo do seu grupo.
 - Contras: cada rede treina com cerca de 80% dos participantes, e não com
   todos menos um; a estimativa do erro fica um pouco pessimista.
@@ -46,7 +46,7 @@ Cada participante tem assim um conjunto de redes treinado sem os dados dele.
 **Separação fixa (por exemplo, 8 participantes de teste)**
 - Prós: a mais rápida.
 - Contras: o resultado depende de quem caiu no teste;
-  com 40 a 42 participantes, a variação é grande.
+  com 40 participantes, a variação é grande.
 
 **Normalizar com todos os dados**
 - Prós: uma linha de código a menos.
@@ -67,11 +67,11 @@ Cada participante tem assim um conjunto de redes treinado sem os dados dele.
 | Um por vez, 40 participantes |          200           |
 | GroupKFold com 5 grupos      |           25           |
 
-- O número de participantes depende da decisão 001 (fibra).
+- 40 participantes (decisão 001)
 - O erro (MAE) é calculado por participante e por grupo clínico,
   com média e desvio entre as sementes (decisão 009).
 - Os baselines usam a mesma validação e as mesmas linhas de teste.
-- Saem 40 a 42 conjuntos de redes para guardar (por exemplo, com `joblib`).
+- Saem 40 conjuntos de redes para guardar (por exemplo, com `joblib`).
 
 ---
 
@@ -79,7 +79,7 @@ Cada participante tem assim um conjunto de redes treinado sem os dados dele.
 
 - Se os hiperparâmetros forem ajustados nas mesmas rodadas usadas para
   reportar o erro, o resultado fica otimista.
-- Cada participante de teste tem poucas linhas (6 a 8), então o erro
+- Cada participante de teste tem poucas linhas (6 a 7), então o erro
   de um só participante é ruidoso. O resumo confiável é o do conjunto.
 
 ---
@@ -89,7 +89,6 @@ Cada participante tem assim um conjunto de redes treinado sem os dados dele.
 1. Como ajustar os hiperparâmetros sem vazar o participante de teste:
    grade mínima fixada antes, busca aninhada ou busca à parte
    (a decidir, ligada à decisão 002).
-2. Confirmar o número de participantes (decisão 001).
 
 ---
 
@@ -98,7 +97,3 @@ Cada participante tem assim um conjunto de redes treinado sem os dados dele.
 - [x] Um participante por vez + normalização só no treino
 - [ ] GroupKFold com 5 grupos
 - [ ] Separação fixa
-
-**Data:** 27/11/2026
-**Quem decidiu:** Laura
-**Confirmada com a equipe:** ainda não

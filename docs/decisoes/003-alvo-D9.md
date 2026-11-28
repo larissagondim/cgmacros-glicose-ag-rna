@@ -1,6 +1,6 @@
 # 003 – Alvo do D9: glicose média do dia
 
-- **Status:** decidida (aprovada em 27/11/2026), a confirmar com a equipe
+- **Status:** decidida
 - **Afeta:** saída da RNA, fitness do AG e avaliação final
 
 ---
@@ -49,12 +49,6 @@ Quanto menor o número, mais previsível é a medida de um dia para o outro:
 - Contras: a menos previsível das quatro (0,55); o enunciado fala
   em reduzir a glicose, não a variabilidade.
 
-**Várias saídas ao mesmo tempo**
-- Prós: guarda mais informação do dia e permite relatar o efeito
-  também no pico e na % > 140.
-- Contras: mais saídas para ajustar com pouco dado; o erro se acumula
-  ao encadear D7, D8 e D9.
-
 ---
 
 ## Impacto
@@ -70,9 +64,7 @@ Quanto menor o número, mais previsível é a medida de um dia para o outro:
 
 ## Pendências
 
-1. Alinhar com a equipe.
-2. Decidir se vale uma saída extra (por exemplo, a % > 140) na rede.
-   Isso se liga ao teste do encadeamento D7 → D8 → D9.
+ 1. Sem pendências
 
 ---
 
@@ -83,7 +75,3 @@ Quanto menor o número, mais previsível é a medida de um dia para o outro:
 - [ ] Pico do dia
 - [ ] Desvio padrão do dia
 - [ ] Várias saídas
-
-**Data:** 27/11/2026
-**Quem decidiu:** Laura
-**Confirmada com a equipe:** ainda não

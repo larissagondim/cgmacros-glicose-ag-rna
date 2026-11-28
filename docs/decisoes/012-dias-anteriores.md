@@ -1,14 +1,9 @@
-# 012 – Dias anteriores: 1, 2 ou 3
+# 012 – Dias anteriores: 2 ou 3
 
-- **Status:** aberta (a decidir com um teste, ao construir a RNA)
-- **Data do registro:** 28/11/2026
+- **Status:** aberta (será decidida testando com o algoritmo)
 - **Afeta:** tabela de exemplos, entradas da rede e o encadeamento do AG
-
----
-
-## A pergunta
-
-Quantos dias anteriores de glicose a rede deve ver para prever o dia atual?
+- **Pergunta:** quantos dias anteriores de glicose a rede deve ver
+  para prever o dia atual?
 
 ---
 
@@ -16,39 +11,28 @@ Quantos dias anteriores de glicose a rede deve ver para prever o dia atual?
 
 - **Mais dias:** mais histórico para a rede.
 - **Menos dias:** mais exemplos, porque cada dia a mais custa
-  um exemplo por participante (cerca de 12% a 14% da tabela).
+  um exemplo por participante (cerca de 14% da tabela).
 
-O pré-processamento já gerou as versões de 2 e 3 dias.
-A de 1 dia pode ser gerada na hora, com `montar_dataset_rna(dias, 1)`.
+| Dias anteriores | Exemplos | Entradas |
+|-----------------|----------|----------|
+|        2        |   280    |    13    |
+|        3        |   240    |    14    |
 
-| Dias anteriores | Exemplos (42 / 40) | Entradas (4 medidas / só média) |
-|-----------------|--------------------|---------------------------------|
-|        1        |     336 / 320      |             15 / 12             |
-|        2        |     294 / 280      |             19 / 13             |
-|        3        |     252 / 240      |             23 / 14             |
-
-- Os dois números de exemplos tanto em exemplos como em entradas valem sem e com a exclusão dos
-  participantes 16 e 19 (decisão 001).
-- "Só média" vale se a decisão 011 escolher a opção a).
+- Exemplos: 40 participantes (decisão 001).
+- Entradas: só a média dos dias anteriores (decisão 011).
 
 ---
 
 ## Opções
 
-**1 dia**
-- Prós: o maior número de exemplos (8 por participante); é o mesmo
-  dia que a persistência usa.
-- Contras: a rede não vê nenhuma tendência. No D9, a entrada seria só
-  um valor previsto (o D8).
-
 **2 dias**
-- Prós: equilíbrio entre histórico e exemplos (7 por participante).
+- Prós: mais exemplos (7 por participante) e menos entradas.
 - Contras: no D9, as duas entradas de glicose são previstas (D7 e D8).
 
 **3 dias**
 - Prós: mais histórico; no D9, uma das três entradas é observada (D6),
   o que ancora a previsão.
-- Contras: o menor número de exemplos (6 por participante) e mais entradas
+- Contras: menos exemplos (6 por participante) e mais entradas
   para ajustar.
 
 ---
@@ -58,40 +42,35 @@ A de 1 dia pode ser gerada na hora, com `montar_dataset_rna(dias, 1)`.
 Com a validação de um participante por vez (decisão 004):
 
 1. Comparar o erro (MAE e RMSE) nas **mesmas linhas de teste**, D4 a D9,
-   que existem nas três versões.
-2. O baseline nessas linhas é a persistência: **7,85 mg/dL** com
-   42 participantes e **8,04** com 40 (decisão 005).
+   que existem nas duas versões.
+2. O baseline nessas linhas é a persistência: **8,04 mg/dL** (decisão 005).
 3. Usar média e desvio entre sementes (decisão 009).
-4. Critério sugerido: ficar com o **menor número de dias** cujo erro
-   não seja pior que o melhor por mais que o desvio entre sementes.
-5. Repetir o teste do encadeamento (decisão 011) em cada versão,
+4. Critério sugerido: ficar com **2 dias**, a não ser que 3 dias tenha erro
+   menor por mais que o desvio entre sementes.
+5. Repetir o teste do encadeamento (descrito na decisão 011) nas duas versões,
    porque o erro acumulado no D9 muda com o número de dias.
 
 ---
 
 ## O que muda no código
 
-- 2 e 3 dias: as tabelas `dataset_rna_2` e `dataset_rna_3` já existem.
-- 1 dia: gerar com `montar_dataset_rna(dias, 1)`. Não precisa reprocessar.
-- Com a opção a) da decisão 011, escolher só as colunas
-  `glic_media_ant*`.
+- Constante `N_ANTERIORES` em `src/dados.py` (valor provisório: 2).
+- As tabelas `dataset_rna_2` e `dataset_rna_3` já existem.
+  Não precisa reprocessar.
+- Usar só as colunas `glic_media_ant*` (decisão 011) e filtrar
+  `EXCLUIR_FIBRA` (decisão 001).
 
 ---
 
 ## Riscos
 
 - A diferença entre as versões pode ficar dentro do ruído entre sementes.
-- Cada participante tem poucas linhas de teste (6 a 8).
+- Cada participante tem poucas linhas de teste (6 a 7).
 - O melhor resultado em um passo pode não ser o melhor no encadeamento.
 
 ---
 
 ## Registro da decisão
 
-- [ ] 1 dia
 - [ ] 2 dias
 - [ ] 3 dias
-
-**Data:**
-**Quem decidiu:**
-**Resultado do teste:**

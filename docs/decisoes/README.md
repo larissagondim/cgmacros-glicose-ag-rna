@@ -4,7 +4,6 @@ Registro das decisões do recomendador de glicose (RNA + AG) com o CGMacros.
 Cada decisão tem um arquivo próprio, com alternativas, prós e contras.
 
 - **Branch:** `feat/decisoes-recomendacao`
-- **Data:** 28/11/2026
 
 ---
 
@@ -12,7 +11,7 @@ Cada decisão tem um arquivo próprio, com alternativas, prós e contras.
 
 | Nº                                   | Título                                  |  Status  |
 |--------------------------------------|-----------------------------------------|----------|
-| [001](001-tratamento-fibra.md)       | Fibra dos participantes 16 e 19         | proposta |
+| [001](001-tratamento-fibra.md)       | Fibra dos participantes 16 e 19         | decidida |
 | [002](002-modelo-rna.md)             | Modelo da RNA: MLPRegressor em conjunto | decidida |
 | [003](003-alvo-D9.md)                | Alvo do D9: glicose média               | decidida |
 | [004](004-validacao-normalizacao.md) | Validação e normalização                | decidida |
@@ -22,15 +21,14 @@ Cada decisão tem um arquivo próprio, com alternativas, prós e contras.
 | [008](008-estrutura-ag.md)           | Estrutura do AG                         | decidida |
 | [009](009-reprodutibilidade.md)      | Reprodutibilidade                       | decidida |
 | [010](010-habito.md)                 | Hábito de cada participante             | decidida |
-| [011](011-encadeamento.md)           | Encadeamento D7 → D8 → D9               |  aberta  |
-| [012](012-dias-anteriores.md)        | Dias anteriores: 1, 2 ou 3              |  aberta  |
+| [011](011-encadeamento.md)           | Encadeamento D7 → D8 → D9               | decidida |
+| [012](012-dias-anteriores.md)        | Dias anteriores: 2 ou 3                 |  aberta  |
 
 ---
 
 ## Como ler o status
 
-- **proposta:** documentada, mas não aplicada. A decisão final é da equipe.
-- **decidida:** aprovada em 27/11/2026, a confirmar com a equipe.
+- **decidida:** aprovada.
 - **aberta:** depende de um teste, que será feito ao construir a RNA.
 
 ---
@@ -55,3 +53,4 @@ na seção "Pendências" do documento de origem.
 - Avaliação do plano com uma rede que o AG não usou (006)
 - Hiperparâmetros e alvo da rede, valor ou diferença (002, 004)
 - Dias atípicos e valores fora das faixas do dicionário (001, 010)
+- Regra para o hábito fora da faixa observada (007)

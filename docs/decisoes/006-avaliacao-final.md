@@ -1,6 +1,6 @@
 # 006 – Avaliação final: efeito previsto do plano
 
-- **Status:** decidida (aprovada em 27/11/2026), a confirmar com a equipe
+- **Status:** decidida 
 - **Afeta:** avaliação do AG e relatório final
 
 ---
@@ -80,11 +80,9 @@ Resultados por grupo clínico (saudável, pré-diabetes e DM2).
 
 ## Pendências
 
-1. Como montar o cenário habitual em D7 a D9
-   (ligada à decisão 010 e ao teste do encadeamento).
-2. Avaliar o plano com uma rede que o AG não usou na busca
+1. Avaliar o plano com uma rede que o AG não usou na busca
    (por exemplo, sementes separadas, ou a regressão linear) para checar o otimismo.
-3. Como mostrar a incerteza (desvio entre as redes do conjunto).
+2. Como mostrar a incerteza (desvio entre as redes do conjunto).
 
 ---
 
@@ -93,7 +91,3 @@ Resultados por grupo clínico (saudável, pré-diabetes e DM2).
 - [x] Efeito = previsto recomendado − previsto habitual (mesma rede)
 - [ ] Recomendado × D9 real
 - [ ] Só o D9 previsto do plano
-
-**Data:** 27/11/2026
-**Quem decidiu:** Laura
-**Confirmada com a equipe:** ainda não

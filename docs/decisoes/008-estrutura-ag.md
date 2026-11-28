@@ -7,15 +7,15 @@
 
 ## Decisão
 
-| Componente | Escolha                                                                   |
-|------------|---------------------------------------------------------------------------|
-| Genes      | 18 reais (6 variáveis × D7 a D9)                                          |
-| Seleção    | Torneio                                                                   |
-| Elitismo   | Sim                                                                       |
-| Cruzamento | Aritmético                                                                |
-| Mutação    | Gaussiana                                                                 |
-| Limites    | Decisão 007 (valores cortados nos limites)                                |
-| Fitness    | Menor glicose prevista no D9, mais penalidades (a definir) - o AG minimza |
+| Componente | Escolha                                                                    |
+|------------|----------------------------------------------------------------------------|
+| Genes      | 18 reais (6 variáveis × D7 a D9)                                           |
+| Seleção    | Torneio                                                                    |
+| Elitismo   | Sim                                                                        | 
+| Cruzamento | Aritmético                                                                 |
+| Mutação    | Gaussiana                                                                  |
+| Limites    | Decisão 007 (valores cortados nos limites)                                 |
+| Fitness    | Menor glicose prevista no D9, mais penalidades (a definir) - o AG minimiza |
 
 - As 6 variáveis são as de `COMPORTAMENTO`: carboidrato, proteína,
   gordura, fibra, atividade e horário da última refeição.
@@ -66,7 +66,7 @@
 
 ## Impacto
 
-- São 40 a 42 execuções (uma por participante), repetidas com várias
+- São 40 execuções (uma por participante), repetidas com várias
   sementes (decisão 009). O resultado é a média e o desvio do efeito.
 - Avaliar a população inteira de uma vez na rede, encadeando D7, D8 e D9,
   deve manter cada execução rápida. O tempo exato fica por medir.
@@ -91,7 +91,6 @@
 4. Critério de parada (gerações fixas ou estagnação).
 5. Penalidades da fitness: por exemplo, por distância ao hábito
    e por discordância entre as redes (decisão 002).
-6. Encadeamento D7 → D8 → D9 (teste ainda a fazer).
 
 ---
 
@@ -101,7 +100,3 @@
 - [ ] Codificação binária
 - [ ] Seleção por roleta
 - [ ] Cruzamento uniforme
-
-**Data:** 27/11/2026
-**Quem decidiu:** Laura
-**Confirmada com a equipe:** ainda não
