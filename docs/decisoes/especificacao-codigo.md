@@ -3,6 +3,13 @@
 - **Para:** quem for gerar o código da RNA, do AG e da avaliação
 - **Base:** decisões 001 a 012 (`docs/decisoes/`)
 
+> **Atualização (29/11/2026), depois de construir a RNA e o AG:**
+> - A 012 foi decidida pelo teste: **3 dias** anteriores (`N_ANTERIORES = 3`).
+> - Os hiperparâmetros provisórios da rede (seção 5) não bateram a persistência
+>   (MAE 8,51 × 8,43). A rede final usa busca aninhada sobre uma grade fixa
+>   (`rna.GRADE`: lbfgs, 8 ou 16 neurônios, alpha de 1 a 30), e escolheu alpha = 10.
+> - Resultados em `docs/rna_ag_relatorio.md` e `notebooks/06_resultados.ipynb`.
+
 ---
 
 ## 1. Como usar este documento
@@ -56,7 +63,7 @@ e trabalha com 40. Depois do filtro: `dias` 470, `blocos` 360,
 |----------------------|-------------------|-----------------------------------------|
 | `EXCLUIR_FIBRA`      | `[16, 19]`        | decisão 001; testar também `[]`         |
 | `SEMENTES`           | `[0, 1, 2, 3, 4]` | decisões 002 e 009                      |
-| `N_ANTERIORES`       | `2`               | provisório; decisão 012 aberta (2 ou 3) |
+| `N_ANTERIORES`       | `3`               | decisão 012 (era 2, provisório)         |
 | `ENTRADA_GLICOSE`    | `['glic_media']`  | decisão 011 (decidida)                  |
 
 - Todo o código filtra `pid` com `EXCLUIR_FIBRA` logo depois de carregar.

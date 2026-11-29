@@ -43,7 +43,7 @@ Desvio, pico e % > 140 deixam de ser entradas.
 |        3        |     14     |              23             |
 
 Entradas = glicose dos dias anteriores + `COMPORTAMENTO` (6) + `BIO` (5).
-Quantos dias anteriores: decisão 012 (aberta).
+Quantos dias anteriores: decisão 012 (decidida: 3).
 
 ---
 

@@ -21,6 +21,10 @@ Funções:
   usados pelo AG e pela avaliação.
 - salvar_tabela(df, nome) / carregar_tabela(nome): grava e lê as tabelas
   prontas em data/processed/.
+- colunas_entrada(n_anteriores): as colunas de entrada da rede, na ordem fixa.
+- filtrar_excluidos(df): tira os participantes de EXCLUIR_FIBRA (decisão 001).
+
+Constantes da RNA e do AG: EXCLUIR_FIBRA, SEMENTES, N_ANTERIORES e ENTRADA_GLICOSE.
 """
 
 from pathlib import Path
@@ -121,8 +125,37 @@ COMPORTAMENTO = ['carbs', 'proteina', 'gordura', 'fibra', 'atividade', 'hora_ult
 # dados do participante que entram na rede (o grupo fica de fora, porque a HbA1c já entra)
 BIO = ['idade', 'sexo_masc', 'imc', 'hba1c', 'glicemia_jejum']
 
-# medidas de glicose dos dias anteriores que entram na rede
+# medidas de glicose do dia (as tabelas guardam as quatro dos dias anteriores)
 GLICOSE = ['glic_media', 'glic_dp', 'glic_pico', 'pct_140']
+
+# --- Constantes da RNA e do AG (docs/decisoes/) ---
+
+# participantes com fibra impossível em snack e dinner (decisão 001); [] volta aos 42
+EXCLUIR_FIBRA = [16, 19]
+
+# sementes das redes e das execuções do AG (decisões 002 e 009)
+SEMENTES = [0, 1, 2, 3, 4]
+
+# quantos dias anteriores a rede vê (decisão 012: 3, pelo teste do notebook 03)
+N_ANTERIORES = 3
+
+# medidas de glicose dos dias anteriores que entram na rede (decisão 011)
+ENTRADA_GLICOSE = ['glic_media']
+
+
+def colunas_entrada(n_anteriores=None, entrada_glicose=None):
+    """Colunas de entrada da rede, na ordem fixa: glicose dos dias anteriores
+    (ant1 primeiro), depois COMPORTAMENTO, depois BIO."""
+    n = N_ANTERIORES if n_anteriores is None else n_anteriores
+    medidas = ENTRADA_GLICOSE if entrada_glicose is None else entrada_glicose
+    glic = [f'{m}_ant{j}' for j in range(1, n + 1) for m in medidas]
+    return glic + COMPORTAMENTO + BIO
+
+
+def filtrar_excluidos(df, excluir=None):
+    """Tira os participantes de EXCLUIR_FIBRA (decisão 001). Usar logo depois de carregar."""
+    excluir = EXCLUIR_FIBRA if excluir is None else excluir
+    return df[~df['pid'].isin(excluir)].reset_index(drop=True)
 
 
 def tratar_estranhos(dias, teto_carbs=500):
