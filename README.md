@@ -19,6 +19,8 @@ A partir de 6 dias de dados de um participante (D1 a D6), o sistema recomenda um
 
 ## Progresso atual
 
+> **Para ver os resultados de uma vez:** [notebooks/06_resultados.ipynb](notebooks/06_resultados.ipynb) junta os números principais, os gráficos e um seletor para ver cada participante. As decisões do projeto, com alternativas e justificativas, estão em [docs/decisoes/](docs/decisoes/README.md).
+
 ### ✅ Análise exploratória (EDA)
 
 Notebook em [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb) e relatório em [docs/eda_relatorio.md](docs/eda_relatorio.md).
@@ -40,14 +42,14 @@ Notebook em [notebooks/02_preprocessamento.ipynb](notebooks/02_preprocessamento.
 
 | Decisão | Escolha |
 |---|---|
-| Entrada da rede | glicose dos dias anteriores (média, desvio, pico, % > 140) + comportamento do dia + dados do participante |
+| Entrada da rede | glicose dos dias anteriores + comportamento do dia + dados do participante (as tabelas guardam média, desvio, pico e % > 140; pela decisão 011, a rede usa só a média) |
 | Comportamento (genes do AG) | carboidratos, proteína, gordura, fibra, atividade e horário da última refeição |
 | Dados do participante | idade, sexo, IMC, HbA1c e glicemia de jejum |
 | Carboidrato acima de 500 g | limitado a 500 g (5 dias) |
 | Dia sem Fitbit (participante 033) | média de atividade do próprio participante |
-| Dias anteriores | duas versões, com 2 e 3 dias; a escolha fica para o treino da RNA |
+| Dias anteriores | duas versões, com 2 e 3 dias; o treino da RNA escolheu 3 (decisão 012) |
 
-Tabelas geradas em `data/processed/`: `dias.csv` (493 dias), `blocos_d1_d9.csv` (os 9 dias de cada participante), `dataset_rna_2.csv` (294 exemplos) e `dataset_rna_3.csv` (252 exemplos).
+Tabelas geradas em `data/processed/`: `dias.csv` (493 dias), `blocos_d1_d9.csv` (os 9 dias de cada participante), `dataset_rna_2.csv` (294 exemplos) e `dataset_rna_3.csv` (252 exemplos). As tabelas têm 42 participantes; a partir da RNA, o 16 e o 19 são tirados na leitura (`filtrar_excluidos`, decisão 001), e ficam 40.
 
 ### ✅ RNA
 
@@ -75,6 +77,10 @@ Notebooks [04_ag.ipynb](notebooks/04_ag.ipynb) e [05_avaliacao.ipynb](notebooks/
 
 96% dos genes terminam nos limites. O plano reduz carboidrato e gordura, aumenta proteína e atividade e, de forma contraintuitiva, reduz a fibra e atrasa a última refeição. Travar essas duas variáveis no hábito leva o efeito para −10,6 mg/dL. O efeito é previsto, não causal.
 
+### ✅ Resultados
+
+Notebook em [notebooks/06_resultados.ipynb](notebooks/06_resultados.ipynb): resume a RNA, o AG e a avaliação num lugar só, com seletor de participante, e salva as figuras para os slides em `results/figures/resultados_*.png`.
+
 ## O que falta
 
 - [ ] Confirmar com a equipe os valores provisórios (X dos limites, parâmetros do AG, penalidades)
@@ -85,10 +91,11 @@ Notebooks [04_ag.ipynb](notebooks/04_ag.ipynb) e [05_avaliacao.ipynb](notebooks/
 
 ```
 data/        dados do CGMacros (fora do git); brutos em data/raw/, tabelas prontas em data/processed/
-notebooks/   01_eda, 02_preprocessamento, 03_rna, 04_ag, 05_avaliacao
+notebooks/   01_eda, 02_preprocessamento, 03_rna, 04_ag, 05_avaliacao, 06_resultados
 src/         código reaproveitável (dados.py, rna.py, ag.py)
-results/     figuras, tabelas e redes treinadas (results/modelos/, fora do git)
-docs/        relatórios
+results/     figuras (figures/), tabelas (tabelas/) e redes treinadas (modelos/, fora do git)
+docs/        relatórios e decisões do projeto (decisoes/)
+Makefile     roda os notebooks em ordem
 ```
 
 ## Como rodar
@@ -102,15 +109,15 @@ docs/        relatórios
    pip install pandas numpy matplotlib seaborn scikit-learn jupyter
    ```
 
-3. Rode os notebooks em ordem: `01_eda`, `02_preprocessamento` (gera as tabelas em `data/processed/`), `03_rna` (treina e salva as redes em `results/modelos/`, ~2 min), `04_ag` e `05_avaliacao`.
+3. Rode os notebooks em ordem: `01_eda`, `02_preprocessamento` (gera as tabelas em `data/processed/`), `03_rna` (treina e salva as redes em `results/modelos/`, ~2 min), `04_ag`, `05_avaliacao` e `06_resultados` (resumo de tudo, com um seletor de participante).
 
    Ou, de uma vez, com o `Makefile` (cada etapa só roda de novo se o notebook ou o código em `src/` mudar):
 
    ```bash
-   make            # pré-processamento (se faltar) → RNA → AG → avaliação
-   make rna        # só até a RNA (também: make dados, make ag, make avaliacao, make eda)
-   make completo   # roda TODOS os notebooks do zero, do 01 ao 05 (precisa de data/raw/)
-   make limpar     # apaga as redes e as tabelas geradas
+   make            # pré-processamento (se faltar) → RNA → AG → avaliação → resultados
+   make rna        # só até a RNA (também: make dados, make ag, make avaliacao, make resultados, make eda)
+   make completo   # roda TODOS os notebooks do zero, do 01 ao 06 (precisa de data/raw/)
+   make limpar     # apaga as redes, as tabelas e as figuras de resultados geradas
    ```
 
 ## Dados e licença

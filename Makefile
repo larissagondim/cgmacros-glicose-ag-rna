@@ -7,9 +7,10 @@
 #   make rna             03_rna              -> results/modelos/, results/tabelas/rna_*
 #   make ag              04_ag               -> results/tabelas/ag_planos.csv
 #   make avaliacao       05_avaliacao        -> results/tabelas/avaliacao_*
-#   make tudo            dados + rna + ag + avaliacao (padrão)
+#   make resultados      06_resultados       -> resumo de tudo + results/figures/resultados_*.png
+#   make tudo            dados + rna + ag + avaliacao + resultados (padrão)
 #   make eda             01_eda (só figuras; não entra no "tudo")
-#   make completo        roda TODOS os notebooks do zero, 01 a 05 (precisa de data/raw/)
+#   make completo        roda TODOS os notebooks do zero, 01 a 06 (precisa de data/raw/)
 #   make limpar          apaga as redes e as tabelas geradas (não mexe em data/)
 
 VENV    := .venv
@@ -26,10 +27,11 @@ DADOS_OK     := $(PROC)/dataset_rna_3.csv
 RNA_OK       := $(TAB)/rna_metricas.csv
 AG_OK        := $(TAB)/ag_planos.csv
 AVALIACAO_OK := $(TAB)/avaliacao_por_grupo.csv
+RESULTADOS_OK := results/figures/resultados_efeito.png
 
-.PHONY: tudo completo ambiente eda dados dados-de-novo rna ag avaliacao limpar
+.PHONY: resultados tudo completo ambiente eda dados dados-de-novo rna ag avaliacao limpar
 
-tudo: avaliacao
+tudo: resultados
 
 ambiente: $(VENV)/bin/activate
 
@@ -71,5 +73,10 @@ completo: | $(VENV)/bin/activate
 	touch $(DADOS_OK)
 	$(MAKE) tudo
 
+resultados: $(RESULTADOS_OK)
+$(RESULTADOS_OK): $(NB)/06_resultados.ipynb $(AVALIACAO_OK)
+	$(RODAR) $<
+	touch $@
+
 limpar:
-	rm -rf results/modelos $(TAB)
+	rm -rf results/modelos $(TAB) results/figures/resultados_*.png
