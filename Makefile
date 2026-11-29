@@ -1,0 +1,75 @@
+# Roda o projeto inteiro: make (ou make tudo)
+# Cada etapa só roda de novo se o notebook, o código em src/ ou a etapa anterior mudarem.
+#
+#   make ambiente        cria o .venv e instala as dependências
+#   make dados           02_preprocessamento -> data/processed/ (só se faltar)
+#   make dados-de-novo   refaz o pré-processamento (precisa de data/raw/)
+#   make rna             03_rna              -> results/modelos/, results/tabelas/rna_*
+#   make ag              04_ag               -> results/tabelas/ag_planos.csv
+#   make avaliacao       05_avaliacao        -> results/tabelas/avaliacao_*
+#   make tudo            dados + rna + ag + avaliacao (padrão)
+#   make eda             01_eda (só figuras; não entra no "tudo")
+#   make completo        roda TODOS os notebooks do zero, 01 a 05 (precisa de data/raw/)
+#   make limpar          apaga as redes e as tabelas geradas (não mexe em data/)
+
+VENV    := .venv
+PY      := $(VENV)/bin/python
+JUPYTER := $(VENV)/bin/jupyter
+RODAR   := $(JUPYTER) nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600
+
+NB   := notebooks
+TAB  := results/tabelas
+PROC := data/processed
+
+# um arquivo de cada etapa marca que ela já rodou
+DADOS_OK     := $(PROC)/dataset_rna_3.csv
+RNA_OK       := $(TAB)/rna_metricas.csv
+AG_OK        := $(TAB)/ag_planos.csv
+AVALIACAO_OK := $(TAB)/avaliacao_por_grupo.csv
+
+.PHONY: tudo completo ambiente eda dados dados-de-novo rna ag avaliacao limpar
+
+tudo: avaliacao
+
+ambiente: $(VENV)/bin/activate
+
+$(VENV)/bin/activate:
+	python3 -m venv $(VENV)
+	$(VENV)/bin/pip install pandas numpy matplotlib seaborn scikit-learn joblib jupyter
+
+eda: $(VENV)/bin/activate
+	$(RODAR) $(NB)/01_eda.ipynb
+
+# o pré-processamento só roda se as tabelas não existirem (quem usa o zip do grupo
+# já as tem e talvez não tenha os dados brutos); para refazer: make dados-de-novo
+dados: $(DADOS_OK)
+$(DADOS_OK): | $(VENV)/bin/activate
+	$(RODAR) $(NB)/02_preprocessamento.ipynb
+
+dados-de-novo: | $(VENV)/bin/activate
+	$(RODAR) $(NB)/02_preprocessamento.ipynb
+
+rna: $(RNA_OK)
+$(RNA_OK): $(NB)/03_rna.ipynb src/rna.py src/ag.py src/dados.py $(DADOS_OK)
+	$(RODAR) $<
+	touch $@
+
+ag: $(AG_OK)
+$(AG_OK): $(NB)/04_ag.ipynb src/ag.py $(RNA_OK)
+	$(RODAR) $<
+	touch $@
+
+avaliacao: $(AVALIACAO_OK)
+$(AVALIACAO_OK): $(NB)/05_avaliacao.ipynb src/ag.py $(AG_OK)
+	$(RODAR) $<
+	touch $@
+
+completo: | $(VENV)/bin/activate
+	$(MAKE) limpar
+	$(MAKE) eda
+	$(MAKE) dados-de-novo
+	touch $(DADOS_OK)
+	$(MAKE) tudo
+
+limpar:
+	rm -rf results/modelos $(TAB)
