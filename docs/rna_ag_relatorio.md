@@ -16,9 +16,12 @@ Depois, avaliamos o efeito previsto do plano por grupo clínico. As regras segue
 | `src/dados.py` | constantes (`EXCLUIR_FIBRA`, `SEMENTES`, `N_ANTERIORES`, `ENTRADA_GLICOSE`), `colunas_entrada`, `filtrar_excluidos` |
 | `src/rna.py` | modelos, `Conjunto` de redes, busca aninhada, validação por participante, métricas |
 | `src/ag.py` | hábito, limites, `Simulador` do D7 ao D9, `evoluir` (o AG) |
+| `src/graficos.py` | figuras do notebook de resultados |
 | `notebooks/03_rna.ipynb` | treino, baselines, escolha de 2 ou 3 dias, verificações |
-| `notebooks/04_ag.ipynb` | AG por participante e por semente, convergência, genes nos limites |
-| `notebooks/05_avaliacao.ipynb` | cenários real × habitual × recomendado, checagens do otimismo |
+| `notebooks/04_backprop.ipynb` | a mesma rede em numpy, com backpropagation escrito à mão |
+| `notebooks/05_ag.ipynb` | AG por participante e por semente, convergência, genes nos limites |
+| `notebooks/06_avaliacao.ipynb` | cenários real × habitual × recomendado, checagens do otimismo |
+| `notebooks/07_resultados.ipynb` | resumo de tudo, interpretação e conclusões |
 
 Os resultados ficam em `results/tabelas/` e `results/figures/`. As redes de cada participante ficam em `results/modelos/`, que está fora do git porque o notebook 03 as gera de novo.
 

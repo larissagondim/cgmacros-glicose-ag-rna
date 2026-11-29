@@ -1,5 +1,5 @@
 """
-Gráficos e formatação usados no notebook de resultados (06_resultados).
+Gráficos e formatação usados no notebook de resultados (07_resultados).
 
 As contas ficam no notebook; aqui ficam só os desenhos, para que cada figura
 seja uma chamada de uma linha.

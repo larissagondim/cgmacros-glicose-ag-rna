@@ -5,11 +5,11 @@
 #   make dados           02_preprocessamento -> data/processed/ (só se faltar)
 #   make dados-de-novo   refaz o pré-processamento (precisa de data/raw/)
 #   make rna             03_rna              -> results/modelos/, results/tabelas/rna_*
-#   make ag              04_ag               -> results/tabelas/ag_planos.csv
-#   make avaliacao       05_avaliacao        -> results/tabelas/avaliacao_*
-#   make resultados      06_resultados       -> resumo de tudo + results/figures/resultados_*.png
-#   make backprop        07_backprop         -> a rede em numpy, com backpropagation escrito à mão
-#   make tudo            dados + rna + ag + avaliacao + resultados + backprop (padrão)
+#   make backprop        04_backprop         -> a rede em numpy, com backpropagation escrito à mão
+#   make ag              05_ag               -> results/tabelas/ag_planos.csv
+#   make avaliacao       06_avaliacao        -> results/tabelas/avaliacao_*
+#   make resultados      07_resultados       -> resumo de tudo + results/figures/resultados_*.png
+#   make tudo            dados + rna + backprop + ag + avaliacao + resultados (padrão)
 #   make eda             01_eda (só figuras; não entra no "tudo")
 #   make completo        roda TODOS os notebooks do zero, 01 a 07 (precisa de data/raw/)
 #   make limpar          apaga as redes e as tabelas geradas (não mexe em data/)
@@ -33,7 +33,7 @@ BACKPROP_OK  := $(NB)/.backprop_ok
 
 .PHONY: resultados backprop tudo completo ambiente eda dados dados-de-novo rna ag avaliacao limpar
 
-tudo: resultados backprop
+tudo: backprop resultados
 
 ambiente: $(VENV)/bin/activate
 
@@ -59,12 +59,12 @@ $(RNA_OK): $(NB)/03_rna.ipynb src/rna.py src/ag.py src/dados.py $(DADOS_OK)
 	touch $@
 
 ag: $(AG_OK)
-$(AG_OK): $(NB)/04_ag.ipynb src/ag.py $(RNA_OK)
+$(AG_OK): $(NB)/05_ag.ipynb src/ag.py $(RNA_OK)
 	$(RODAR) $<
 	touch $@
 
 avaliacao: $(AVALIACAO_OK)
-$(AVALIACAO_OK): $(NB)/05_avaliacao.ipynb src/ag.py $(AG_OK)
+$(AVALIACAO_OK): $(NB)/06_avaliacao.ipynb src/ag.py $(AG_OK)
 	$(RODAR) $<
 	touch $@
 
@@ -76,12 +76,12 @@ completo: | $(VENV)/bin/activate
 	$(MAKE) tudo
 
 resultados: $(RESULTADOS_OK)
-$(RESULTADOS_OK): $(NB)/06_resultados.ipynb $(AVALIACAO_OK)
+$(RESULTADOS_OK): $(NB)/07_resultados.ipynb $(AVALIACAO_OK)
 	$(RODAR) $<
 	touch $@
 
 backprop: $(BACKPROP_OK)
-$(BACKPROP_OK): $(NB)/07_backprop.ipynb $(RNA_OK)
+$(BACKPROP_OK): $(NB)/04_backprop.ipynb $(RNA_OK)
 	$(RODAR) $<
 	touch $@
 
