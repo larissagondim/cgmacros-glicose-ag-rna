@@ -122,7 +122,7 @@ Efeito = D9 previsto com o plano − D9 previsto com o hábito, com a mesma rede
 | **Efeito (RNA)** | **−10,5** | **−13,5** | **−12,0** | **−12,0** |
 | Efeito (%) | −8,5 | −10,1 | −7,4 | −8,6 |
 | Efeito, fibra e horário travados no hábito | −9,3 | −11,9 | −10,6 | −10,6 |
-| Efeito segundo a regressão linear | −15,9 | −20,0 | −17,1 | −17,7 |
+| Efeito segundo a regressão linear | −15,9 | −20,0 | −17,1 | −17,6 |
 | Efeito segundo redes de outras sementes | −10,4 | −13,6 | −11,9 | −12,0 |
 
 - Há redução prevista nos 40 participantes, e as 5 redes do conjunto concordam em todos.
