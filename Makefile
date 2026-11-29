@@ -8,15 +8,16 @@
 #   make ag              04_ag               -> results/tabelas/ag_planos.csv
 #   make avaliacao       05_avaliacao        -> results/tabelas/avaliacao_*
 #   make resultados      06_resultados       -> resumo de tudo + results/figures/resultados_*.png
-#   make tudo            dados + rna + ag + avaliacao + resultados (padrão)
+#   make backprop        07_backprop         -> a rede em numpy, com backpropagation escrito à mão
+#   make tudo            dados + rna + ag + avaliacao + resultados + backprop (padrão)
 #   make eda             01_eda (só figuras; não entra no "tudo")
-#   make completo        roda TODOS os notebooks do zero, 01 a 06 (precisa de data/raw/)
+#   make completo        roda TODOS os notebooks do zero, 01 a 07 (precisa de data/raw/)
 #   make limpar          apaga as redes e as tabelas geradas (não mexe em data/)
 
 VENV    := .venv
 PY      := $(VENV)/bin/python
 JUPYTER := $(VENV)/bin/jupyter
-RODAR   := $(JUPYTER) nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600
+RODAR   := $(JUPYTER) nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900
 
 NB   := notebooks
 TAB  := results/tabelas
@@ -28,10 +29,11 @@ RNA_OK       := $(TAB)/rna_metricas.csv
 AG_OK        := $(TAB)/ag_planos.csv
 AVALIACAO_OK := $(TAB)/avaliacao_por_grupo.csv
 RESULTADOS_OK := results/figures/resultados_efeito.png
+BACKPROP_OK  := $(NB)/.backprop_ok
 
-.PHONY: resultados tudo completo ambiente eda dados dados-de-novo rna ag avaliacao limpar
+.PHONY: resultados backprop tudo completo ambiente eda dados dados-de-novo rna ag avaliacao limpar
 
-tudo: resultados
+tudo: resultados backprop
 
 ambiente: $(VENV)/bin/activate
 
@@ -78,5 +80,10 @@ $(RESULTADOS_OK): $(NB)/06_resultados.ipynb $(AVALIACAO_OK)
 	$(RODAR) $<
 	touch $@
 
+backprop: $(BACKPROP_OK)
+$(BACKPROP_OK): $(NB)/07_backprop.ipynb $(RNA_OK)
+	$(RODAR) $<
+	touch $@
+
 limpar:
-	rm -rf results/modelos $(TAB) results/figures/resultados_*.png
+	rm -rf results/modelos $(TAB) results/figures/resultados_*.png $(BACKPROP_OK)
