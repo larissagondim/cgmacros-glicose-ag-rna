@@ -29,7 +29,7 @@ Cada decisão tem um arquivo próprio, com alternativas, prós e contras.
 ## Como ler o status
 
 - **decidida:** aprovada.
-- **aberta:** depende de um teste, que será feito ao construir a RNA.
+- **aberta:** depende de um teste. Hoje nenhuma decisão está aberta.
 
 ---
 
@@ -42,15 +42,20 @@ riscos, pendências e registro (opção escolhida, data e quem decidiu).
 
 ## Pendências sem documento próprio
 
-Serão decididas ao construir o algoritmo. Cada uma aparece
-na seção "Pendências" do documento de origem.
+Cada uma aparece na seção "Pendências" do documento de origem.
+Situação depois de construir a RNA e o AG (29/11/2026, `docs/rna_ag_relatorio.md`):
 
-- Valor de X dos limites, horário em ±horas e faixa observada (007)
-- Coerência entre D7, D8 e D9 (007)
-- Penalidades da fitness (008)
-- Parâmetros do AG e execuções por participante (008, 009)
-- Critério de sucesso da RNA e regressão linear simples ou Ridge (005)
-- Avaliação do plano com uma rede que o AG não usou (006)
-- Hiperparâmetros e alvo da rede, valor ou diferença (002, 004)
-- Dias atípicos e valores fora das faixas do dicionário (001, 010)
-- Regra para o hábito fora da faixa observada (007)
+| Pendência | Situação |
+|---|---|
+| Hiperparâmetros da rede (002, 004) | **feito:** busca aninhada, só com os participantes de treino; escolheu alpha = 10 |
+| Critério de sucesso da RNA (005) | **atendido:** MAE 7,40 × 8,04 da persistência (provisório: bater a persistência) |
+| Avaliação do plano com outra rede (006) | **feito:** regressão linear (−17,7) e redes de outras sementes (−12,0) |
+| Teste de sensibilidade 42 × 40 participantes (001) | **feito:** muda o erro em menos de 0,1 mg/dL |
+| Regra para o hábito fora da faixa (007) | **implementada:** fixa no valor mais próximo da faixa; não ocorreu |
+| Valor de X dos limites e faixa observada (007) | provisório (especificação, seção 5) |
+| Parâmetros do AG e execuções (008, 009) | provisório; converge na geração ~86 e as 5 sementes dão o mesmo plano |
+| Penalidades da fitness (008) | **aberta:** sugestão de travar fibra e horário no hábito (efeito −10,6) |
+| Coerência entre D7, D8 e D9 (007) | aberta: dias independentes |
+| Alvo valor ou diferença (002) | aberta: só o valor direto foi testado na versão final |
+| Regressão linear simples ou Ridge (005) | simples (`LinearRegression`) |
+| Dias atípicos e faixas do dicionário (001, 010) | aberta: mantido o teto de 500 g |
