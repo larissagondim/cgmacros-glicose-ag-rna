@@ -230,3 +230,6 @@ data/
 SPRINT.md
 # Anotações privadas (não publicar)
 docs/privado/
+
+# Redes treinadas (geradas pelo notebooks/03_rna.ipynb)
+results/modelos/
