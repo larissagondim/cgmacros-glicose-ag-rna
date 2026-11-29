@@ -10,7 +10,7 @@ Decisões aplicadas (docs/decisoes/):
 - 009: sementes fixas, resultados com média ± desvio entre sementes.
 
 Hiperparâmetros (pendência das decisões 002 e 004):
-- HIPER_PROVISORIO: os valores da especificação (adam, early_stopping, alpha=0.01).
+- HIPER_INICIAL: configuração inicial (adam, early_stopping, alpha=0.01).
 - GRADE: grade pequena fixada antes de olhar o teste. Em cada rodada, a melhor
   configuração é escolhida só com os participantes de treino (GroupKFold interno),
   então o participante de teste nunca influencia a escolha (busca aninhada).
@@ -45,8 +45,8 @@ from src.dados import SEMENTES
 
 MODELOS = Path(__file__).resolve().parent.parent / 'results' / 'modelos'
 
-# valores provisórios da especificação (seção 5)
-HIPER_PROVISORIO = dict(hidden_layer_sizes=(16,), solver='adam', alpha=0.01,
+# configuração inicial da rede, usada como ponto de comparação
+HIPER_INICIAL = dict(hidden_layer_sizes=(16,), solver='adam', alpha=0.01,
                         early_stopping=True, max_iter=1000)
 
 # grade da busca aninhada: rede pequena, lbfgs (bom para poucos dados), regularização
@@ -65,7 +65,7 @@ def criar_mlp(semente, **hiper):
     valor direto da glicose média, só numa escala que o otimizador consegue ajustar.
     A média e o desvio do alvo também vêm só do treino.
     """
-    hiper = hiper or HIPER_PROVISORIO
+    hiper = hiper or HIPER_INICIAL
     rede = MLPRegressor(activation='relu', random_state=semente, **hiper)
     return make_pipeline(StandardScaler(),
                          TransformedTargetRegressor(regressor=rede, transformer=StandardScaler()))
@@ -86,7 +86,7 @@ class Conjunto:
 
     def __init__(self, sementes=SEMENTES, hiper=None):
         self.sementes = list(sementes)
-        self.hiper = dict(hiper) if hiper else dict(HIPER_PROVISORIO)
+        self.hiper = dict(hiper) if hiper else dict(HIPER_INICIAL)
         self.redes = []
 
     def fit(self, X, y):
@@ -173,7 +173,7 @@ def validar_por_participante(df, colunas, sementes=SEMENTES, hiper=None, grade=N
     dos outros participantes e prevê as linhas dele. A persistência não treina:
     é a glicose média do dia anterior.
 
-    - hiper: configuração fixa da rede (padrão: HIPER_PROVISORIO).
+    - hiper: configuração fixa da rede (padrão: HIPER_INICIAL).
     - grade: se informada, a configuração é escolhida em cada rodada só com os
       participantes de treino (busca aninhada); `hiper` é ignorado.
 
@@ -182,7 +182,7 @@ def validar_por_participante(df, colunas, sementes=SEMENTES, hiper=None, grade=N
       'prev_rna' (média do conjunto) e 'prev_rna_s<semente>'.
     - modelos: {pid: {'rna': Conjunto, 'linear': Pipeline, 'hiper': dict, 'colunas': list}}.
     """
-    hiper = hiper or HIPER_PROVISORIO
+    hiper = hiper or HIPER_INICIAL
     pids = sorted(df['pid'].unique())
     res = Parallel(n_jobs=n_jobs)(
         delayed(_rodada)(df, colunas, pid, sementes, hiper, grade) for pid in pids)

@@ -31,7 +31,7 @@ N_DIAS_PLANO = 3                      # D7, D8 e D9
 N_GENES = N_DIAS_PLANO * len(COMPORTAMENTO)
 DIAS_OBSERVADOS = range(1, 7)         # D1 a D6
 
-# --- valores provisórios (especificação, seção 5) ---
+# --- parâmetros do AG ---
 
 # ±X% do hábito (horário em ±horas, não em %)
 X_PCT = {'carbs': 0.30, 'proteina': 0.50, 'gordura': 0.40, 'fibra': 0.60, 'atividade': 0.15}

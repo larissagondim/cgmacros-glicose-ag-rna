@@ -8,7 +8,7 @@
 > - Os hiperparâmetros provisórios da rede (seção 5) não bateram a persistência
 >   (MAE 8,51 × 8,43). A rede final usa busca aninhada sobre uma grade fixa
 >   (`rna.GRADE`: lbfgs, 8 ou 16 neurônios, alpha de 1 a 30), e escolheu alpha = 10.
-> - Resultados em `docs/rna_ag_relatorio.md` e `notebooks/06_resultados.ipynb`.
+> - Resultados em `docs/rna_ag_relatorio.md` e `notebooks/07_resultados.ipynb`.
 
 ---
 
@@ -157,13 +157,13 @@ Entrada: `pid`, glicose observada dos últimos dias de D1 a D6 e um plano
 Usar o conjunto treinado **sem** esse `pid`. A previsão é a média das redes.
 Avaliar a população inteira de uma vez (matriz), um dia por vez.
 
-### 6.3 AG (`notebooks/04_ag.ipynb`)
+### 6.3 AG (`notebooks/05_ag.ipynb`)
 
 1. Calcular o hábito (média de D1 a D6) e os limites de cada gene.
 2. Evoluir 18 genes na ordem (dia, variável), cortando nos limites.
 3. Repetir por semente de `SEMENTES`. Guardar o melhor plano de cada execução.
 
-### 6.4 Avaliação (`notebooks/05_avaliacao.ipynb`)
+### 6.4 Avaliação (`notebooks/06_avaliacao.ipynb`)
 
 - Cenário **habitual:** plano = hábito nos três dias.
 - Efeito = D9 previsto (plano do AG) − D9 previsto (habitual).
@@ -181,8 +181,8 @@ src/dados.py                    constantes e leitura (existente)
 src/rna.py                      pipeline, treino do conjunto, validação, baselines
 src/ag.py                       limites, simulador do D9, fitness, evolução
 notebooks/03_rna.ipynb
-notebooks/04_ag.ipynb
-notebooks/05_avaliacao.ipynb
+notebooks/05_ag.ipynb
+notebooks/06_avaliacao.ipynb
 results/modelos/                um conjunto por participante (joblib)
 results/tabelas/                MAE, RMSE e efeitos em csv
 results/figures/

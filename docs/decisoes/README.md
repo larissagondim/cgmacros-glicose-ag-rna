@@ -49,7 +49,7 @@ Situação depois de construir a RNA e o AG (29/11/2026, `docs/rna_ag_relatorio.
 |---|---|
 | Hiperparâmetros da rede (002, 004) | **feito:** busca aninhada, só com os participantes de treino; escolheu alpha = 10 |
 | Critério de sucesso da RNA (005) | **atendido:** MAE 7,40 × 8,04 da persistência (provisório: bater a persistência) |
-| Avaliação do plano com outra rede (006) | **feito:** regressão linear (−17,7) e redes de outras sementes (−12,0) |
+| Avaliação do plano com outra rede (006) | **feito:** regressão linear (−17,6) e redes de outras sementes (−12,0) |
 | Teste de sensibilidade 42 × 40 participantes (001) | **feito:** muda o erro em menos de 0,1 mg/dL |
 | Regra para o hábito fora da faixa (007) | **implementada:** fixa no valor mais próximo da faixa; não ocorreu |
 | Valor de X dos limites e faixa observada (007) | provisório (especificação, seção 5) |

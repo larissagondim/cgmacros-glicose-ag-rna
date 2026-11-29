@@ -19,7 +19,7 @@ A partir de 6 dias de dados de um participante (D1 a D6), o sistema recomenda um
 
 ## Progresso atual
 
-> **Para ver os resultados de uma vez:** [notebooks/06_resultados.ipynb](notebooks/06_resultados.ipynb) junta os números principais, os gráficos com a interpretação de cada um, um seletor para ver cada participante e as conclusões. As decisões do projeto, com alternativas e justificativas, estão em [docs/decisoes/](docs/decisoes/README.md).
+> **Para ver os resultados de uma vez:** [notebooks/07_resultados.ipynb](notebooks/07_resultados.ipynb) junta os números principais, os gráficos com a interpretação de cada um, um seletor para ver cada participante e as conclusões. As decisões do projeto, com alternativas e justificativas, estão em [docs/decisoes/](docs/decisoes/README.md).
 
 ### ✅ Análise exploratória (EDA)
 
@@ -65,25 +65,29 @@ Notebook em [notebooks/03_rna.ipynb](notebooks/03_rna.ipynb), funções em [src/
 
 MAE em mg/dL: persistência 8,04, regressão linear 7,34 e RNA 7,40. A rede bate a persistência, mas empata com a regressão linear; encadeando até o D9, o erro sobe para cerca de 10 mg/dL.
 
+### ✅ Backpropagation
+
+Notebook em [notebooks/04_backprop.ipynb](notebooks/04_backprop.ipynb): a mesma rede escrita do zero em numpy (passo para a frente, perda, backpropagation e Adam), com o gradiente conferido pela derivada numérica. Validada como no `03_rna`, erra 7,41 mg/dL contra 7,40 do `MLPRegressor`.
+
 ### ✅ AG e avaliação
 
-Notebooks [04_ag.ipynb](notebooks/04_ag.ipynb) e [05_avaliacao.ipynb](notebooks/05_avaliacao.ipynb), funções em [src/ag.py](src/ag.py) e relatório da RNA, do AG e da avaliação em [docs/rna_ag_relatorio.md](docs/rna_ag_relatorio.md).
+Notebooks [05_ag.ipynb](notebooks/05_ag.ipynb) e [06_avaliacao.ipynb](notebooks/06_avaliacao.ipynb), funções em [src/ag.py](src/ag.py) e relatório da RNA, do AG e da avaliação em [docs/rna_ag_relatorio.md](docs/rna_ag_relatorio.md).
 
 | | saudável | pré-diabetes | DM2 | todos |
 |---|---|---|---|---|
 | D9 habitual previsto (mg/dL) | 122,3 | 135,9 | 169,3 | 143,2 |
 | D9 recomendado previsto | 111,7 | 122,3 | 157,3 | 131,1 |
-| Efeito previsto | −10,5 | −13,6 | −12,0 | −12,0 |
+| Efeito previsto | −10,5 | −13,5 | −12,0 | −12,0 |
 
 96% dos genes terminam nos limites. O plano reduz carboidrato e gordura, aumenta proteína e atividade e, de forma contraintuitiva, reduz a fibra e atrasa a última refeição. Travar essas duas variáveis no hábito leva o efeito para −10,6 mg/dL. O efeito é previsto, não causal.
 
 ### ✅ Resultados
 
-Notebook em [notebooks/06_resultados.ipynb](notebooks/06_resultados.ipynb): resume a RNA, o AG e a avaliação num lugar só, interpreta cada resultado, tem um seletor de participante e termina com as conclusões, as limitações e os próximos passos. As figuras ficam salvas em `results/figures/resultados_*.png`.
+Notebook em [notebooks/07_resultados.ipynb](notebooks/07_resultados.ipynb): resume a RNA, o AG e a avaliação num lugar só, interpreta cada resultado, tem um seletor de participante e termina com as conclusões, as limitações e os próximos passos. As figuras ficam salvas em `results/figures/resultados_*.png`.
 
 ## O que falta
 
-- [ ] Confirmar com a equipe os valores provisórios (X dos limites, parâmetros do AG, penalidades)
+- [ ] Revisar os X dos limites, os parâmetros do AG e as penalidades da fitness
 - [ ] **Bônus:** usar o AG para otimizar os hiperparâmetros da RNA
 - [ ] **Apresentação**
 
@@ -91,8 +95,8 @@ Notebook em [notebooks/06_resultados.ipynb](notebooks/06_resultados.ipynb): resu
 
 ```
 data/        dados do CGMacros (fora do git); brutos em data/raw/, tabelas prontas em data/processed/
-notebooks/   01_eda, 02_preprocessamento, 03_rna, 04_ag, 05_avaliacao, 06_resultados
-src/         código reaproveitável (dados.py, rna.py, ag.py)
+notebooks/   01_eda, 02_preprocessamento, 03_rna, 04_backprop, 05_ag, 06_avaliacao, 07_resultados
+src/         código reaproveitável (dados.py, rna.py, ag.py, graficos.py)
 results/     figuras (figures/), tabelas (tabelas/) e redes treinadas (modelos/, fora do git)
 docs/        relatórios e decisões do projeto (decisoes/)
 Makefile     roda os notebooks em ordem
@@ -111,14 +115,14 @@ Makefile     roda os notebooks em ordem
 
    O `requirements.txt` fixa as versões usadas nos resultados (Python 3.12). Com outras versões do scikit-learn, os números da rede podem mudar um pouco.
 
-3. Rode os notebooks em ordem: `01_eda`, `02_preprocessamento` (gera as tabelas em `data/processed/`), `03_rna` (treina e salva as redes em `results/modelos/`, ~2 min), `04_ag`, `05_avaliacao` e `06_resultados` (resumo de tudo, com um seletor de participante).
+3. Rode os notebooks em ordem: `01_eda`, `02_preprocessamento` (gera as tabelas em `data/processed/`), `03_rna` (treina e salva as redes em `results/modelos/`, ~2 min), `04_backprop` (a rede em numpy), `05_ag`, `06_avaliacao` e `07_resultados` (resumo de tudo, com um seletor de participante).
 
    Ou, de uma vez, com o `Makefile` (cada etapa só roda de novo se o notebook ou o código em `src/` mudar):
 
    ```bash
-   make            # pré-processamento (se faltar) → RNA → AG → avaliação → resultados
-   make rna        # só até a RNA (também: make dados, make ag, make avaliacao, make resultados, make eda)
-   make completo   # roda TODOS os notebooks do zero, do 01 ao 06 (precisa de data/raw/)
+   make            # pré-processamento (se faltar) → RNA → backprop → AG → avaliação → resultados
+   make rna        # só até a RNA (também: make dados, make backprop, make ag, make avaliacao, make resultados, make eda)
+   make completo   # roda TODOS os notebooks do zero, do 01 ao 07 (precisa de data/raw/)
    make limpar     # apaga as redes, as tabelas e as figuras de resultados geradas
    ```
 

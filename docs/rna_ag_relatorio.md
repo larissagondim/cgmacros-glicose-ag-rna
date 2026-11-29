@@ -7,7 +7,7 @@ Esta etapa constrói as duas partes do recomendador:
 - **RNA (simulador):** prevê a glicose média de um dia a partir da glicose média dos dias anteriores, do comportamento do dia e dos dados do participante;
 - **AG (recomendador):** procura o comportamento de D7 a D9 que leva à menor glicose média prevista no D9, sem se afastar demais do hábito da pessoa.
 
-Depois, avaliamos o efeito previsto do plano por grupo clínico. As regras seguem as decisões 001 a 012 (`docs/decisoes/`) e a especificação (`docs/decisoes/especificacao-codigo.md`).
+Depois, avaliamos o efeito previsto do plano por grupo clínico. As regras seguem as decisões 001 a 012 (`docs/decisoes/`).
 
 ## 2. Organização do código
 
@@ -16,9 +16,12 @@ Depois, avaliamos o efeito previsto do plano por grupo clínico. As regras segue
 | `src/dados.py` | constantes (`EXCLUIR_FIBRA`, `SEMENTES`, `N_ANTERIORES`, `ENTRADA_GLICOSE`), `colunas_entrada`, `filtrar_excluidos` |
 | `src/rna.py` | modelos, `Conjunto` de redes, busca aninhada, validação por participante, métricas |
 | `src/ag.py` | hábito, limites, `Simulador` do D7 ao D9, `evoluir` (o AG) |
+| `src/graficos.py` | figuras do notebook de resultados |
 | `notebooks/03_rna.ipynb` | treino, baselines, escolha de 2 ou 3 dias, verificações |
-| `notebooks/04_ag.ipynb` | AG por participante e por semente, convergência, genes nos limites |
-| `notebooks/05_avaliacao.ipynb` | cenários real × habitual × recomendado, checagens do otimismo |
+| `notebooks/04_backprop.ipynb` | a mesma rede em numpy, com backpropagation escrito à mão |
+| `notebooks/05_ag.ipynb` | AG por participante e por semente, convergência, genes nos limites |
+| `notebooks/06_avaliacao.ipynb` | cenários real × habitual × recomendado, checagens do otimismo |
+| `notebooks/07_resultados.ipynb` | resumo de tudo, interpretação e conclusões |
 
 Os resultados ficam em `results/tabelas/` e `results/figures/`. As redes de cada participante ficam em `results/modelos/`, que está fora do git porque o notebook 03 as gera de novo.
 
@@ -34,9 +37,9 @@ Os 16 e 19 saem logo depois da leitura (decisão 001). Ficam 40 participantes (1
 
 Cada participante é previsto por modelos treinados com os outros 39 (`LeaveOneGroupOut`). A normalização das entradas fica dentro do `Pipeline`, ajustada só no treino. O alvo também é padronizado dentro do modelo (`TransformedTargetRegressor`). A rede continua prevendo a glicose média em mg/dL; só a escala interna muda, e isso ajuda o otimizador a convergir.
 
-### 4.2 Hiperparâmetros provisórios não bastaram
+### 4.2 A configuração inicial não bastou
 
-Com os valores da especificação (16 neurônios, Adam, `alpha=0.01`, `early_stopping`), a rede errou 8,51 mg/dL (2 dias) e **não bateu a persistência** (8,43). A regressão linear ficou em 7,38.
+Com uma configuração inicial comum para MLPs pequenas (16 neurônios, Adam, `alpha=0.01`, `early_stopping`), a rede errou 8,51 mg/dL (2 dias) e **não bateu a persistência** (8,43). A regressão linear ficou em 7,38.
 
 ### 4.3 Busca aninhada
 
@@ -54,7 +57,7 @@ A busca escolheu `alpha=10` em todas as rodadas, uma regularização forte.
 |---|---|---|
 | Persistência | 8,43 | 8,04 |
 | Regressão linear | 7,38 | 7,34 |
-| RNA provisória | 8,51 | 8,43 |
+| RNA, configuração inicial | 8,51 | 8,43 |
 | **RNA com busca aninhada** | **7,58** | **7,40** |
 
 - A RNA bate a persistência, mas **empata com a regressão linear**. Com cerca de 240 exemplos, o que a rede aprende é quase linear.
@@ -75,7 +78,7 @@ O erro encadeado (≈10 mg/dL) é maior que o de um passo. Pelo MAE, o "D9 = D6"
 
 ## 5. AG
 
-### 5.1 Configuração (valores provisórios da especificação)
+### 5.1 Configuração
 
 - 18 genes reais, ordem (dia, variável);
 - hábito = média de D1 a D6;
@@ -116,10 +119,10 @@ Efeito = D9 previsto com o plano − D9 previsto com o hábito, com a mesma rede
 | D9 real | 121,1 | 137,7 | 164,5 | 141,7 |
 | D9 habitual previsto | 122,3 | 135,9 | 169,3 | 143,2 |
 | D9 recomendado previsto | 111,7 | 122,3 | 157,3 | 131,1 |
-| **Efeito (RNA)** | **−10,5** | **−13,6** | **−12,0** | **−12,0** |
+| **Efeito (RNA)** | **−10,5** | **−13,5** | **−12,0** | **−12,0** |
 | Efeito (%) | −8,5 | −10,1 | −7,4 | −8,6 |
 | Efeito, fibra e horário travados no hábito | −9,3 | −11,9 | −10,6 | −10,6 |
-| Efeito segundo a regressão linear | −15,9 | −20,0 | −17,1 | −17,7 |
+| Efeito segundo a regressão linear | −15,9 | −20,0 | −17,1 | −17,6 |
 | Efeito segundo redes de outras sementes | −10,4 | −13,6 | −11,9 | −12,0 |
 
 - Há redução prevista nos 40 participantes, e as 5 redes do conjunto concordam em todos.
@@ -134,7 +137,7 @@ Efeito = D9 previsto com o plano − D9 previsto com o hábito, com a mesma rede
 ## 7. Limites e pendências
 
 1. A RNA empata com a regressão linear e não bate a persistência no DM2.
-2. Os hiperparâmetros da busca, os X dos limites e os parâmetros do AG continuam provisórios (seção 5 da especificação).
+2. A grade da busca, os X dos limites e os parâmetros do AG foram fixados sem uma busca sistemática.
 3. Penalidades da fitness (decisão 008): a sugestão, pelos resultados, é travar a fibra e o horário no hábito, ou penalizar a mudança deles.
-4. Coerência entre D7, D8 e D9: os dias seguem independentes (provisório).
+4. Coerência entre D7, D8 e D9: os três dias do plano são independentes.
 5. Bônus: AG para os hiperparâmetros da RNA (não feito).
