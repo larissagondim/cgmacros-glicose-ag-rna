@@ -1,0 +1,140 @@
+# RNA, AG e avaliação – CGMacros: o que fizemos e por quê
+
+## 1. Objetivo
+
+Esta etapa constrói as duas partes do recomendador:
+
+- **RNA (simulador):** prevê a glicose média de um dia a partir da glicose média dos dias anteriores, do comportamento do dia e dos dados do participante;
+- **AG (recomendador):** procura o comportamento de D7 a D9 que leva à menor glicose média prevista no D9, sem se afastar demais do hábito da pessoa.
+
+Depois, avaliamos o efeito previsto do plano por grupo clínico. As regras seguem as decisões 001 a 012 (`docs/decisoes/`) e a especificação (`docs/decisoes/especificacao-codigo.md`).
+
+## 2. Organização do código
+
+| Arquivo | Conteúdo |
+|---|---|
+| `src/dados.py` | constantes (`EXCLUIR_FIBRA`, `SEMENTES`, `N_ANTERIORES`, `ENTRADA_GLICOSE`), `colunas_entrada`, `filtrar_excluidos` |
+| `src/rna.py` | modelos, `Conjunto` de redes, busca aninhada, validação por participante, métricas |
+| `src/ag.py` | hábito, limites, `Simulador` do D7 ao D9, `evoluir` (o AG) |
+| `notebooks/03_rna.ipynb` | treino, baselines, escolha de 2 ou 3 dias, verificações |
+| `notebooks/04_ag.ipynb` | AG por participante e por semente, convergência, genes nos limites |
+| `notebooks/05_avaliacao.ipynb` | cenários real × habitual × recomendado, checagens do otimismo |
+
+Os resultados ficam em `results/tabelas/` e `results/figures/`. As redes de cada participante ficam em `results/modelos/`, que está fora do git porque o notebook 03 as gera de novo.
+
+Versões usadas: scikit-learn 1.9.1, numpy 2.5.5, pandas 3.1.1.
+
+## 3. Dados
+
+Os 16 e 19 saem logo depois da leitura (decisão 001). Ficam 40 participantes (13 saudáveis, 13 pré-diabetes, 14 DM2), com 280 exemplos na versão de 2 dias anteriores e 240 na de 3. A rede recebe só a média da glicose dos dias anteriores (decisão 011), o comportamento do dia e os 5 dados do participante: 13 ou 14 entradas.
+
+## 4. RNA
+
+### 4.1 Validação
+
+Cada participante é previsto por modelos treinados com os outros 39 (`LeaveOneGroupOut`). A normalização das entradas fica dentro do `Pipeline`, ajustada só no treino. O alvo também é padronizado dentro do modelo (`TransformedTargetRegressor`). A rede continua prevendo a glicose média em mg/dL; só a escala interna muda, e isso ajuda o otimizador a convergir.
+
+### 4.2 Hiperparâmetros provisórios não bastaram
+
+Com os valores da especificação (16 neurônios, Adam, `alpha=0.01`, `early_stopping`), a rede errou 8,51 mg/dL (2 dias) e **não bateu a persistência** (8,43). A regressão linear ficou em 7,38.
+
+### 4.3 Busca aninhada
+
+Para ajustar os hiperparâmetros sem usar o participante de teste (pendência da decisão 004):
+
+1. fixamos antes uma grade pequena: 8 ou 16 neurônios, `alpha` de 1, 3, 10 ou 30, otimizador `lbfgs`;
+2. em cada rodada, só com os 39 de treino, um `GroupKFold` interno (5 grupos, por participante) escolhe a configuração;
+3. o conjunto de 5 sementes é treinado com ela e prevê o participante de fora.
+
+A busca escolheu `alpha=10` em todas as rodadas, uma regularização forte.
+
+### 4.4 Resultados (MAE em mg/dL)
+
+| | 2 dias | 3 dias |
+|---|---|---|
+| Persistência | 8,43 | 8,04 |
+| Regressão linear | 7,38 | 7,34 |
+| RNA provisória | 8,51 | 8,43 |
+| **RNA com busca aninhada** | **7,58** | **7,40** |
+
+- A RNA bate a persistência, mas **empata com a regressão linear**. Com cerca de 240 exemplos, o que a rede aprende é quase linear.
+- O desvio entre sementes é pequeno (0,02 a 0,03), e o conjunto é estável.
+- Por grupo (3 dias): 4,1 no saudável, 6,1 no pré-diabetes e 11,6 no DM2. No DM2, a rede não bate a persistência (11,5).
+- A RNA erra menos que a persistência em 28 dos 40 participantes.
+
+### 4.5 2 ou 3 dias anteriores (decisão 012)
+
+Nas mesmas linhas D4 a D9, 3 dias erra 7,40 ± 0,03 e 2 dias erra 7,45 ± 0,02. Encadeando D7 → D8 → D9 com o comportamento real, o erro no D9 é de 10,13 com 3 dias e 10,76 com 2 dias. Ficamos com **3 dias**.
+
+O erro encadeado (≈10 mg/dL) é maior que o de um passo. Pelo MAE, o "D9 = D6" (9,13) erra menos que a rede encadeada; pelo RMSE, a rede é melhor (15,7 × 16,9).
+
+### 4.6 Verificações
+
+- **Quatro medidas de glicose × só a média:** com as quatro, o erro é um pouco maior (7,63 × 7,40). A decisão 011 não custa nada.
+- **Treinar com 42 × 40 participantes:** o erro nos 40 em comum muda menos de 0,1 mg/dL. A exclusão do 16 e do 19 protege o AG, não a qualidade da rede.
+
+## 5. AG
+
+### 5.1 Configuração (valores provisórios da especificação)
+
+- 18 genes reais, ordem (dia, variável);
+- hábito = média de D1 a D6;
+- limites = ±X% do hábito ∩ percentis 1 e 99 do treino ∩ limite físico. X: carboidrato 30%, proteína 50%, gordura 40%, fibra 60%, atividade 15%, horário ±1,2 h;
+- população 100, 200 gerações, torneio de 3, elitismo de 2, cruzamento aritmético (0,8), mutação gaussiana (0,1 por gene, desvio de 10% da amplitude);
+- fitness = D9 previsto (minimizar), sem penalidades;
+- o hábito entra na população inicial, e com o elitismo o plano final nunca é previsto pior que o habitual;
+- 5 execuções por participante (uma por semente): 200 execuções em cerca de 25 s.
+
+Nenhuma interseção de limites ficou vazia.
+
+### 5.2 Comportamento
+
+- Converge cedo: 99% da melhora até a geração 86 (mediana) e até a 135 no pior caso.
+- As 5 sementes chegam ao mesmo plano (o D9 recomendado varia no máximo 0,006 mg/dL).
+- **96% dos genes terminam num limite**, como previa a decisão 008:
+
+| Variável | Para onde vai |
+|---|---|
+| carboidrato | limite inferior (98%) |
+| proteína | limite superior (88%) |
+| gordura | limite inferior (84%) |
+| fibra | limite inferior (97%) |
+| atividade | limite superior (100%) |
+| horário da última refeição | limite superior, mais tarde (98%) |
+
+Carboidrato ↓, gordura ↓, proteína ↑ e atividade ↑ fazem sentido clínico e batem com a EDA. **Fibra ↓** e **jantar mais tarde** são contraintuitivos e provavelmente artefatos:
+
+- a relação da fibra com a glicose é fraca e observacional;
+- uma refeição tarde joga parte da subida da glicose para depois da meia-noite, e no D9 esse dia seguinte não é medido.
+
+## 6. Avaliação
+
+Efeito = D9 previsto com o plano − D9 previsto com o hábito, com a mesma rede (decisão 006).
+
+| | saudável | pré-diabetes | DM2 | todos |
+|---|---|---|---|---|
+| D9 real | 121,1 | 137,7 | 164,5 | 141,7 |
+| D9 habitual previsto | 122,3 | 135,9 | 169,3 | 143,2 |
+| D9 recomendado previsto | 111,7 | 122,3 | 157,3 | 131,1 |
+| **Efeito (RNA)** | **−10,5** | **−13,6** | **−12,0** | **−12,0** |
+| Efeito (%) | −8,5 | −10,1 | −7,4 | −8,6 |
+| Efeito, fibra e horário travados no hábito | −9,3 | −11,9 | −10,6 | −10,6 |
+| Efeito segundo a regressão linear | −15,9 | −20,0 | −17,1 | −17,7 |
+| Efeito segundo redes de outras sementes | −10,4 | −13,6 | −11,9 | −12,0 |
+
+- Há redução prevista nos 40 participantes, e as 5 redes do conjunto concordam em todos.
+- **Calibração:** o D9 habitual previsto erra o real em 10,2 mg/dL, quase o mesmo que a previsão com o comportamento real (10,1). O hábito resume bem o que a pessoa fez.
+- **Otimismo:** redes de outras sementes dão o mesmo efeito, mas essa é uma checagem fraca (mesmos dados e mesma configuração). A regressão linear prevê um efeito ainda maior. O efeito não é uma curva estranha da rede; vem de associações quase lineares que os dois modelos aprendem.
+- **Tamanho:** maior que os "poucos mg/dL" esperados, porque o AG leva as 6 variáveis até o limite ao mesmo tempo, nos 3 dias. Na prática, o efeito é decidido pelo X de cada variável.
+- Travando fibra e horário, o efeito cai só 1,4 mg/dL (−10,6). O grosso vem das quatro variáveis com direção plausível.
+- Pico e % > 140 só existem para o D9 real (a rede prevê a média): 183, 212 e 260 mg/dL de pico e 17%, 37% e 68% do tempo acima de 140 por grupo.
+
+**O efeito é previsto, não causal.** Ele vem de associações em dados observacionais, tem o mesmo tamanho do erro da rede no D9 (≈10 mg/dL) e não foi testado em ninguém.
+
+## 7. Limites e pendências
+
+1. A RNA empata com a regressão linear e não bate a persistência no DM2.
+2. Os hiperparâmetros da busca, os X dos limites e os parâmetros do AG continuam provisórios (seção 5 da especificação).
+3. Penalidades da fitness (decisão 008): a sugestão, pelos resultados, é travar a fibra e o horário no hábito, ou penalizar a mudança deles.
+4. Coerência entre D7, D8 e D9: os dias seguem independentes (provisório).
+5. Bônus: AG para os hiperparâmetros da RNA (não feito).

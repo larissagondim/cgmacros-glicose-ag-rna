@@ -49,31 +49,45 @@ Notebook em [notebooks/02_preprocessamento.ipynb](notebooks/02_preprocessamento.
 
 Tabelas geradas em `data/processed/`: `dias.csv` (493 dias), `blocos_d1_d9.csv` (os 9 dias de cada participante), `dataset_rna_2.csv` (294 exemplos) e `dataset_rna_3.csv` (252 exemplos).
 
+### ✅ RNA
+
+Notebook em [notebooks/03_rna.ipynb](notebooks/03_rna.ipynb), funções em [src/rna.py](src/rna.py).
+
+| Decisão | Escolha |
+|---|---|
+| Participantes | 40 (sem o 16 e o 19, fibra impossível; decisão 001) |
+| Validação | um participante de fora por vez, normalização só no treino |
+| Modelo | conjunto de 5 MLPs (8 ou 16 neurônios, ReLU, `lbfgs`, `alpha=10`) |
+| Hiperparâmetros | busca aninhada: escolhidos só com os participantes de treino |
+| Dias anteriores | 3 (só a média da glicose) |
+
+MAE em mg/dL: persistência 8,04, regressão linear 7,34 e RNA 7,40. A rede bate a persistência, mas empata com a regressão linear; encadeando até o D9, o erro sobe para cerca de 10 mg/dL.
+
+### ✅ AG e avaliação
+
+Notebooks [04_ag.ipynb](notebooks/04_ag.ipynb) e [05_avaliacao.ipynb](notebooks/05_avaliacao.ipynb), funções em [src/ag.py](src/ag.py) e relatório da RNA, do AG e da avaliação em [docs/rna_ag_relatorio.md](docs/rna_ag_relatorio.md).
+
+| | saudável | pré-diabetes | DM2 | todos |
+|---|---|---|---|---|
+| D9 habitual previsto (mg/dL) | 122,3 | 135,9 | 169,3 | 143,2 |
+| D9 recomendado previsto | 111,7 | 122,3 | 157,3 | 131,1 |
+| Efeito previsto | −10,5 | −13,6 | −12,0 | −12,0 |
+
+96% dos genes terminam nos limites. O plano reduz carboidrato e gordura, aumenta proteína e atividade e, de forma contraintuitiva, reduz a fibra e atrasa a última refeição. Travar essas duas variáveis no hábito leva o efeito para −10,6 mg/dL. O efeito é previsto, não causal.
+
 ## O que falta
 
-- [ ] **RNA:** treinar a MLP, validar por participante (GroupKFold) e comparar com os baselines (persistência e regressão linear), usando MAE em mg/dL
-- [ ] **AG:** cromossomo de 18 genes (6 variáveis × 3 dias), limites em torno dos hábitos de cada participante e fitness com a glicose prevista no D9 mais penalidades
-- [ ] **Avaliação:** comparar a glicose prevista no D9 nos cenários real × habitual × recomendado, por grupo clínico
+- [ ] Confirmar com a equipe os valores provisórios (X dos limites, parâmetros do AG, penalidades)
 - [ ] **Bônus:** usar o AG para otimizar os hiperparâmetros da RNA
 - [ ] **Apresentação**
-
-## Próximos passos
-
-Para a RNA (`notebooks/03_rna.ipynb`):
-
-1. Carregar as tabelas com `carregar_tabela('dataset_rna_2')` e `carregar_tabela('dataset_rna_3')`.
-2. Calcular os baselines por participante (GroupKFold): persistência ("hoje = ontem", MAE de ~8 mg/dL) e regressão linear.
-3. Treinar a MLP com ReLU, normalizando as entradas só com os dados de treino de cada fold.
-4. Comparar as versões com 2 e 3 dias anteriores nos mesmos dias de teste.
-5. Guardar, para cada participante, uma rede treinada sem os dados dele. É essa que o AG vai consultar.
 
 ## Estrutura
 
 ```
 data/        dados do CGMacros (fora do git); brutos em data/raw/, tabelas prontas em data/processed/
-notebooks/   01_eda.ipynb, 02_preprocessamento.ipynb
-src/         código reaproveitável (dados.py)
-results/     figuras e resultados
+notebooks/   01_eda, 02_preprocessamento, 03_rna, 04_ag, 05_avaliacao
+src/         código reaproveitável (dados.py, rna.py, ag.py)
+results/     figuras, tabelas e redes treinadas (results/modelos/, fora do git)
 docs/        relatórios
 ```
 
@@ -88,7 +102,16 @@ docs/        relatórios
    pip install pandas numpy matplotlib seaborn scikit-learn jupyter
    ```
 
-3. Rode os notebooks em ordem: `01_eda.ipynb` e depois `02_preprocessamento.ipynb`, que gera as tabelas em `data/processed/`.
+3. Rode os notebooks em ordem: `01_eda`, `02_preprocessamento` (gera as tabelas em `data/processed/`), `03_rna` (treina e salva as redes em `results/modelos/`, ~2 min), `04_ag` e `05_avaliacao`.
+
+   Ou, de uma vez, com o `Makefile` (cada etapa só roda de novo se o notebook ou o código em `src/` mudar):
+
+   ```bash
+   make            # pré-processamento (se faltar) → RNA → AG → avaliação
+   make rna        # só até a RNA (também: make dados, make ag, make avaliacao, make eda)
+   make completo   # roda TODOS os notebooks do zero, do 01 ao 05 (precisa de data/raw/)
+   make limpar     # apaga as redes e as tabelas geradas
+   ```
 
 ## Dados e licença
 

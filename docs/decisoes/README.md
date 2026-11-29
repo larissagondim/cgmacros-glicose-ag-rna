@@ -22,7 +22,7 @@ Cada decisão tem um arquivo próprio, com alternativas, prós e contras.
 | [009](009-reprodutibilidade.md)      | Reprodutibilidade                       | decidida |
 | [010](010-habito.md)                 | Hábito de cada participante             | decidida |
 | [011](011-encadeamento.md)           | Encadeamento D7 → D8 → D9               | decidida |
-| [012](012-dias-anteriores.md)        | Dias anteriores: 2 ou 3                 |  aberta  |
+| [012](012-dias-anteriores.md)        | Dias anteriores: 3                      | decidida |
 
 ---
 

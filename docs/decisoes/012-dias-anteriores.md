@@ -1,6 +1,6 @@
 # 012 – Dias anteriores: 2 ou 3
 
-- **Status:** aberta (será decidida testando com o algoritmo)
+- **Status:** decidida pelo teste (notebook `03_rna`, 29/11/2026)
 - **Afeta:** tabela de exemplos, entradas da rede e o encadeamento do AG
 - **Pergunta:** quantos dias anteriores de glicose a rede deve ver
   para prever o dia atual?
@@ -70,7 +70,26 @@ Com a validação de um participante por vez (decisão 004):
 
 ---
 
+## Resultado do teste
+
+Notebook `notebooks/03_rna.ipynb`, 40 participantes, rede com a busca aninhada
+de hiperparâmetros, MAE em mg/dL:
+
+|                           | 2 dias        | 3 dias        |
+|---------------------------|---------------|---------------|
+| Um passo, linhas D4 a D9  | 7,45 ± 0,02   | 7,40 ± 0,03   |
+| Encadeado até o D9        | 10,76         | 10,13         |
+| Persistência (D4 a D9)    | 8,04          | 8,04          |
+
+- Em um passo, 3 dias erra 0,05 mg/dL a menos, mais que o desvio entre sementes.
+  Pelo critério acima, fica 3 dias. A diferença é pequena.
+- No encadeamento, que é o que o AG usa, a vantagem é maior (0,6 mg/dL):
+  com 3 dias, uma das entradas do D9 ainda é observada (D6).
+- `N_ANTERIORES = 3` em `src/dados.py`. O código continua funcionando com 2.
+
+---
+
 ## Registro da decisão
 
 - [ ] 2 dias
-- [ ] 3 dias
+- [x] 3 dias (critério do teste; 29/11/2026)
