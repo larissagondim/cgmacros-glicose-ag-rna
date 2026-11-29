@@ -19,7 +19,7 @@ A partir de 6 dias de dados de um participante (D1 a D6), o sistema recomenda um
 
 ## Progresso atual
 
-> **Para ver os resultados de uma vez:** [notebooks/06_resultados.ipynb](notebooks/06_resultados.ipynb) junta os números principais, os gráficos e um seletor para ver cada participante. As decisões do projeto, com alternativas e justificativas, estão em [docs/decisoes/](docs/decisoes/README.md).
+> **Para ver os resultados de uma vez:** [notebooks/06_resultados.ipynb](notebooks/06_resultados.ipynb) junta os números principais, os gráficos com a interpretação de cada um, um seletor para ver cada participante e as conclusões. As decisões do projeto, com alternativas e justificativas, estão em [docs/decisoes/](docs/decisoes/README.md).
 
 ### ✅ Análise exploratória (EDA)
 
@@ -79,7 +79,7 @@ Notebooks [04_ag.ipynb](notebooks/04_ag.ipynb) e [05_avaliacao.ipynb](notebooks/
 
 ### ✅ Resultados
 
-Notebook em [notebooks/06_resultados.ipynb](notebooks/06_resultados.ipynb): resume a RNA, o AG e a avaliação num lugar só, com seletor de participante, e salva as figuras para os slides em `results/figures/resultados_*.png`.
+Notebook em [notebooks/06_resultados.ipynb](notebooks/06_resultados.ipynb): resume a RNA, o AG e a avaliação num lugar só, interpreta cada resultado, tem um seletor de participante e termina com as conclusões, as limitações e os próximos passos. As figuras ficam salvas em `results/figures/resultados_*.png`.
 
 ## O que falta
 
