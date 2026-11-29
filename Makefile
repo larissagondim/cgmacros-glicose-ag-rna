@@ -76,7 +76,7 @@ completo: | $(VENV)/bin/activate
 	$(MAKE) tudo
 
 resultados: $(RESULTADOS_OK)
-$(RESULTADOS_OK): $(NB)/07_resultados.ipynb $(AVALIACAO_OK)
+$(RESULTADOS_OK): $(NB)/07_resultados.ipynb $(AVALIACAO_OK) $(BACKPROP_OK)
 	$(RODAR) $<
 	touch $@
 
