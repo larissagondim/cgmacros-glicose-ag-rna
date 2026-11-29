@@ -106,8 +106,10 @@ Makefile     roda os notebooks em ordem
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
-   pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+   pip install -r requirements.txt
    ```
+
+   O `requirements.txt` fixa as versões usadas nos resultados (Python 3.12). Com outras versões do scikit-learn, os números da rede podem mudar um pouco.
 
 3. Rode os notebooks em ordem: `01_eda`, `02_preprocessamento` (gera as tabelas em `data/processed/`), `03_rna` (treina e salva as redes em `results/modelos/`, ~2 min), `04_ag`, `05_avaliacao` e `06_resultados` (resumo de tudo, com um seletor de participante).
 

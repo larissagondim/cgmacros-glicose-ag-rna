@@ -37,7 +37,7 @@ ambiente: $(VENV)/bin/activate
 
 $(VENV)/bin/activate:
 	python3 -m venv $(VENV)
-	$(VENV)/bin/pip install pandas numpy matplotlib seaborn scikit-learn joblib jupyter
+	$(VENV)/bin/pip install -r requirements.txt
 
 eda: $(VENV)/bin/activate
 	$(RODAR) $(NB)/01_eda.ipynb
