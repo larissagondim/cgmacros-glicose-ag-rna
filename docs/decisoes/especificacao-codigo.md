@@ -89,7 +89,7 @@ e trabalha com 40. Depois do filtro: `dias` 470, `blocos` 360,
 | Hábito                | média de D1 a D6 de cada variável             |   010    |
 | Genes                 | 18 reais: `COMPORTAMENTO` × D7 a D9           |   008    |
 | Operadores do AG      | torneio, elitismo, aritmético, gaussiana      |   008    |
-| Fitness               | **minimizar** o D9 previsto, mais penalidades | 003, 008 |
+| Fitness               | **minimizar** D9 previsto + 10 × distância    | 003, 008 |
 | Limites               | ±X% do hábito ∩ faixa observada ∩ física      |   007    |
 | Sementes              | fixas, várias, média ± desvio                 |   009    |
 
@@ -106,7 +106,7 @@ e trabalha com 40. Depois do filtro: `dias` 470, `blocos` 360,
 | Critério de sucesso  | MAE menor que o da persistência                      |    005    |
 | Faixa observada      | percentis 1 e 99, só dados de treino                 |    007    |
 | Coerência D7 a D9    | dias independentes                                   |    007    |
-| Penalidades          | nenhuma na primeira versão                           |    008    |
+| Penalidades          | distância ao hábito, peso 10 mg/dL (`PESO_DISTANCIA`) |    008    |
 | População e gerações | 100 e 200                                            |    008    |
 | Torneio e elitismo   | tamanho 3 e 2 indivíduos                             |    008    |
 | Cruzamento e mutação | 0,8 e 0,1 por gene (desvio de 10% da amplitude)      |    008    |

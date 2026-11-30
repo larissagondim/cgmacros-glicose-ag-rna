@@ -81,11 +81,13 @@ Notebooks [05_ag.ipynb](notebooks/05_ag.ipynb) e [06_avaliacao.ipynb](notebooks/
 
 | | saudável | pré-diabetes | DM2 | todos |
 |---|---|---|---|---|
-| D9 habitual previsto (mg/dL) | 122,3 | 135,9 | 169,3 | 143,2 |
-| D9 recomendado previsto | 111,7 | 122,3 | 157,3 | 131,1 |
-| Efeito previsto | −10,5 | −13,5 | −12,0 | −12,0 |
+| D9 habitual previsto (mg/dL) | 122,3 | 135,8 | 169,3 | 143,2 |
+| D9 recomendado previsto | 112,7 | 123,1 | 158,3 | 132,1 |
+| Efeito previsto | −9,6 | −12,7 | −11,0 | −11,1 |
 
-96% dos genes terminam nos limites. O plano reduz carboidrato e gordura, aumenta proteína e atividade e, de forma contraintuitiva, reduz a fibra e atrasa a última refeição. Travar essas duas variáveis no hábito leva o efeito para −10,6 mg/dL. O efeito é previsto, não causal.
+A fitness é o D9 previsto mais uma penalidade pela distância ao hábito (10 mg/dL), e com ela 61% dos genes terminam nos limites (sem a penalidade, 97%). O plano aumenta proteína e atividade e reduz carboidrato e gordura. A fibra fica no hábito, mas a última refeição ainda atrasa cerca de 0,6 h, uma direção contraintuitiva. Travar fibra e horário no hábito leva o efeito para −10,2 mg/dL.
+
+O tamanho do efeito depende do X dos limites e do peso da penalidade: com metade do X, seria −5,1 mg/dL; sem a penalidade, −12,0 (`06_avaliacao`, seção 7). O efeito é previsto, não causal.
 
 ### ✅ Resultados
 
@@ -93,7 +95,7 @@ Notebook em [notebooks/07_resultados.ipynb](notebooks/07_resultados.ipynb): resu
 
 ## O que falta
 
-- [ ] Revisar os X dos limites, os parâmetros do AG e as penalidades da fitness
+- [x] Revisar os X dos limites, os parâmetros do AG e as penalidades da fitness (decisões 007 e 008)
 - [ ] **Bônus:** usar o AG para otimizar os hiperparâmetros da RNA
 - [ ] **Apresentação**
 

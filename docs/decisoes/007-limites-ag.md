@@ -13,7 +13,11 @@ O limite de cada gene (variável × dia, 18 no total) é a **interseção** de:
 2. **faixa observada** nos dados de treino da rede;
 3. **limites físicos** de cada variável.
 
-O valor de X ainda não foi definido (ver pendências).
+X por variável, da variação diária típica (percentis 10 a 90, tabela abaixo):
+carboidrato 30%, proteína 50%, gordura 40%, fibra 60%, atividade 15% e horário ±1,2 h.
+Revisado em 30/11/2026 (`06_avaliacao`, seção 7): o efeito cresce quase na proporção
+do X (−5,1 mg/dL com metade, −11,1 com o X usado, −16,0 com 1,5×), então o efeito
+deve ser lido em relação a esses X.
 
 ---
 
@@ -90,20 +94,18 @@ da atividade (±14%) e equivale a cerca de ±3,9 h no horário da refeição.
 
 ## Pendências
 
-1. Valor de X: único ou por variável. Os dados acima sugerem
-   que variam muito entre variáveis.
-2. Horário da última refeição em **±horas**, em vez de ±%.
-3. Faixa observada: percentis 1 a 99 globais, por grupo clínico
-   ou por participante.
-4. Regra de coerência entre D7, D8 e D9 (cada dia livre ou um plano
-   que varia pouco entre os dias).
-5. Regra para o hábito fora da faixa observada (interseção vazia)
+1. ~~Valor de X~~: por variável (acima).
+2. ~~Horário em ±horas~~: ±1,2 h.
+3. ~~Faixa observada~~: percentis 1 a 99, só com os participantes de treino.
+4. Regra de coerência entre D7, D8 e D9: ainda aberta (cada dia é livre).
+5. ~~Hábito fora da faixa~~: o gene é fixado no valor da faixa mais próximo
+   do hábito. Não ocorreu.
 
 ---
 
 ## Registro da decisão
 
-- [x] ±X% do hábito ∩ faixa observada ∩ limites físicos (X a definir)
+- [x] ±X% do hábito ∩ faixa observada ∩ limites físicos (X por variável; revisado em 30/11/2026)
 - [ ] Só ±X% do hábito
 - [ ] Só a faixa observada
 - [ ] Sem limites
