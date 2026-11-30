@@ -112,28 +112,40 @@ Makefile     roda os notebooks em ordem
 
 ## Como rodar
 
+**Recebeu o zip da entrega?** Os dados já estão em `data/`. Basta descompactar, entrar na pasta e rodar:
+
+```bash
+cd cgmacros-glicose-ag-rna
+make
+```
+
+O `make` cria o ambiente (`.venv`), instala as dependências e roda os notebooks em ordem: RNA → backprop → AG → avaliação → resultados. Na primeira vez leva cerca de 5 minutos, contando a instalação. No fim, abra [notebooks/07_resultados.ipynb](notebooks/07_resultados.ipynb) para ver o resumo de tudo.
+
+**Clonou do GitHub?** Os dados não fazem parte do repositório:
+
 1. Baixe o CGMacros no PhysioNet e extraia as pastas `CGMacros-0XX` e os arquivos `bio.csv` e `DataDictionary_*.csv` em `data/raw/`. Integrantes do grupo podem, em vez disso, descompactar o `cgmacros_dados.zip` na pasta raiz do projeto: ele já traz `data/raw/` (sem as fotos) e as tabelas prontas em `data/processed/`.
-2. Crie o ambiente e instale as dependências:
+2. Rode `make`, como acima. Sem dados prontos em `data/processed/`, ele também roda o pré-processamento.
 
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
+O `requirements.txt` fixa as versões usadas nos resultados (Python 3.12). Com outras versões do scikit-learn, os números da rede podem mudar um pouco.
 
-   O `requirements.txt` fixa as versões usadas nos resultados (Python 3.12). Com outras versões do scikit-learn, os números da rede podem mudar um pouco.
+**Sem o `make`**, crie o ambiente à mão e rode os notebooks em ordem:
 
-3. Rode os notebooks em ordem: `01_eda`, `02_preprocessamento` (gera as tabelas em `data/processed/`), `03_rna` (treina e salva as redes em `results/modelos/`, ~2 min), `04_backprop` (a rede em numpy), `05_ag`, `06_avaliacao` e `07_resultados` (resumo de tudo, com um seletor de participante).
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-   Ou, de uma vez, com o `Makefile` (cada etapa só roda de novo se o notebook ou o código em `src/` mudar):
+Ordem: `01_eda`, `02_preprocessamento` (gera as tabelas em `data/processed/`), `03_rna` (treina e salva as redes em `results/modelos/`, ~2 min), `04_backprop` (a rede em numpy), `05_ag`, `06_avaliacao` e `07_resultados` (resumo de tudo, com um seletor de participante).
 
-   ```bash
-   make            # pré-processamento (se faltar) → RNA → backprop → AG → avaliação → resultados
-   make rna        # só até a RNA (também: make dados, make backprop, make ag, make avaliacao, make resultados, make eda)
-   make completo   # roda TODOS os notebooks do zero, do 01 ao 07 (precisa de data/raw/)
-   make limpar     # apaga as redes, as tabelas e as figuras de resultados geradas
-   ```
+**Outros comandos do `make`** (cada etapa só roda de novo se o notebook, o código em `src/` ou a etapa anterior mudarem):
+
+```bash
+make rna        # só até a RNA (também: make dados, make backprop, make ag, make avaliacao, make resultados, make eda)
+make completo   # roda TODOS os notebooks do zero, do 01 ao 07 (precisa de data/raw/)
+make limpar     # apaga as redes, as tabelas e as figuras de resultados geradas
+```
 
 ## Dados e licença
 
