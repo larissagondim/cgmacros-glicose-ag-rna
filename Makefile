@@ -25,7 +25,7 @@ PROC := data/processed
 
 # um arquivo de cada etapa marca que ela já rodou
 DADOS_OK     := $(PROC)/dataset_rna_3.csv
-RNA_OK       := $(TAB)/rna_metricas.csv
+RNA_OK       := results/modelos/rna3_pid001.joblib
 AG_OK        := $(TAB)/ag_planos.csv
 AVALIACAO_OK := $(TAB)/avaliacao_por_grupo.csv
 RESULTADOS_OK := results/figures/resultados_efeito.png
