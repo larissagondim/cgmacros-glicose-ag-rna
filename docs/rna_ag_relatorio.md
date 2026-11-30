@@ -107,6 +107,8 @@ Nenhuma interseção de limites ficou vazia.
 
 Carboidrato ↓, gordura ↓, proteína ↑ e atividade ↑ fazem sentido clínico e batem com a EDA. Sem a penalidade, a fibra ia ao mínimo em 97% dos genes; com ela, fica no hábito, porque a relação da fibra com a glicose é fraca e a mudança não compensa o custo. O **jantar mais tarde** continua (+0,6 h em média) e é provavelmente um artefato: uma refeição tarde joga parte da subida da glicose para depois da meia-noite, e no D9 esse dia seguinte não é medido.
 
+**A mudança se concentra no D9:** distância ao hábito de 0,43, contra 0,25 em D7 e 0,26 em D8. O horário quase não muda em D7 (0,13) e vai quase ao limite no D9 (0,47); o carboidrato também muda mais no D9 (0,49 × 0,33), e gordura e fibra praticamente só mudam no D9. Proteína e atividade mudam igual nos três dias. A penalidade cobra cada mudança do mesmo jeito, e o AG prefere gastá-la no dia que a fitness mede. O plano não é uma rotina estável, e o jantar tarde concentrado no D9 reforça a hipótese de artefato do horizonte.
+
 ### 5.3 Revisão dos limites, dos parâmetros e da penalidade
 
 Teste em `06_avaliacao` (seção 7), com uma semente por participante:
@@ -155,5 +157,5 @@ Efeito = D9 previsto com o plano − D9 previsto com o hábito, com a mesma rede
 1. A RNA empata com a regressão linear e não bate a persistência no DM2.
 2. A grade da busca da RNA foi fixada sem uma busca sistemática. Os X dos limites, os parâmetros do AG e o peso da penalidade foram revisados com o teste da seção 5.3, mas o efeito continua dependendo deles.
 3. O jantar mais tarde ainda aparece no plano com a penalidade. Travar o horário no hábito é o próximo passo.
-4. Coerência entre D7, D8 e D9: os três dias do plano são independentes.
+4. Coerência entre D7, D8 e D9: os três dias do plano são independentes, e com a penalidade a mudança se concentra no D9 (seção 5.2). Exigir coerência é o próximo passo, e deve reduzir também o jantar tarde.
 5. Bônus: AG para os hiperparâmetros da RNA (não feito).

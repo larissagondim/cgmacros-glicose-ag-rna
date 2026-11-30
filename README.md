@@ -85,7 +85,7 @@ Notebooks [05_ag.ipynb](notebooks/05_ag.ipynb) e [06_avaliacao.ipynb](notebooks/
 | D9 recomendado previsto | 112,7 | 123,1 | 158,3 | 132,1 |
 | Efeito previsto | −9,6 | −12,7 | −11,0 | −11,1 |
 
-A fitness é o D9 previsto mais uma penalidade pela distância ao hábito (10 mg/dL), e com ela 61% dos genes terminam nos limites (sem a penalidade, 97%). O plano aumenta proteína e atividade e reduz carboidrato e gordura. A fibra fica no hábito, mas a última refeição ainda atrasa cerca de 0,6 h, uma direção contraintuitiva. Travar fibra e horário no hábito leva o efeito para −10,2 mg/dL.
+A fitness é o D9 previsto mais uma penalidade pela distância ao hábito (10 mg/dL), e com ela 61% dos genes terminam nos limites (sem a penalidade, 97%). O plano aumenta proteína e atividade e reduz carboidrato e gordura. A fibra quase não muda (−10% em média), mas a última refeição ainda atrasa cerca de 0,6 h, uma direção contraintuitiva. Travar fibra e horário no hábito leva o efeito para −10,2 mg/dL. A mudança se concentra no D9 (distância ao hábito de 0,43, contra cerca de 0,25 em D7 e D8), então o plano ainda não é uma rotina estável para os três dias.
 
 O tamanho do efeito depende do X dos limites e do peso da penalidade: com metade do X, seria −5,1 mg/dL; sem a penalidade, −12,0 (`06_avaliacao`, seção 7). O efeito é previsto, não causal.
 

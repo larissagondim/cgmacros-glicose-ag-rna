@@ -55,7 +55,7 @@ Situação depois de construir a RNA e o AG (29/11/2026, `docs/rna_ag_relatorio.
 | Valor de X dos limites e faixa observada (007) | **revisado:** X da variação diária típica, mantido; efeito proporcional ao X (relatório, seção 5.3) |
 | Parâmetros do AG e execuções (008, 009) | **revisado:** mantidos; população menor ou outras taxas dão o mesmo efeito; converge na geração ~67 |
 | Penalidades da fitness (008) | **feito:** distância ao hábito, peso 10 mg/dL (efeito −11,1; 61% dos genes no limite). Discordância entre redes testada e descartada |
-| Coerência entre D7, D8 e D9 (007) | aberta: dias independentes |
+| Coerência entre D7, D8 e D9 (007) | aberta: dias independentes; com a penalidade, a mudança se concentra no D9 (relatório, seção 5.2) |
 | Alvo valor ou diferença (002) | aberta: só o valor direto foi testado na versão final |
 | Regressão linear simples ou Ridge (005) | simples (`LinearRegression`) |
 | Dias atípicos e faixas do dicionário (001, 010) | aberta: mantido o teto de 500 g |
