@@ -49,13 +49,13 @@ Situação depois de construir a RNA e o AG (29/11/2026, `docs/rna_ag_relatorio.
 |---|---|
 | Hiperparâmetros da rede (002, 004) | **feito:** busca aninhada, só com os participantes de treino; escolheu alpha = 10 |
 | Critério de sucesso da RNA (005) | **atendido:** MAE 7,40 × 8,04 da persistência (provisório: bater a persistência) |
-| Avaliação do plano com outra rede (006) | **feito:** regressão linear (−17,6) e redes de outras sementes (−12,0) |
+| Avaliação do plano com outra rede (006) | **feito:** regressão linear (−16,2) e redes de outras sementes (−11,0) |
 | Teste de sensibilidade 42 × 40 participantes (001) | **feito:** muda o erro em menos de 0,1 mg/dL |
 | Regra para o hábito fora da faixa (007) | **implementada:** fixa no valor mais próximo da faixa; não ocorreu |
-| Valor de X dos limites e faixa observada (007) | provisório (especificação, seção 5) |
-| Parâmetros do AG e execuções (008, 009) | provisório; converge na geração ~86 e as 5 sementes dão o mesmo plano |
-| Penalidades da fitness (008) | **aberta:** sugestão de travar fibra e horário no hábito (efeito −10,6) |
-| Coerência entre D7, D8 e D9 (007) | aberta: dias independentes |
+| Valor de X dos limites e faixa observada (007) | **revisado:** X da variação diária típica, mantido; efeito proporcional ao X (relatório, seção 5.3) |
+| Parâmetros do AG e execuções (008, 009) | **revisado:** mantidos; população menor ou outras taxas dão o mesmo efeito; converge na geração ~67 |
+| Penalidades da fitness (008) | **feito:** distância ao hábito, peso 10 mg/dL (efeito −11,1; 61% dos genes no limite). Discordância entre redes testada e descartada |
+| Coerência entre D7, D8 e D9 (007) | aberta: dias independentes; com a penalidade, a mudança se concentra no D9 (relatório, seção 5.2) |
 | Alvo valor ou diferença (002) | aberta: só o valor direto foi testado na versão final |
 | Regressão linear simples ou Ridge (005) | simples (`LinearRegression`) |
 | Dias atípicos e faixas do dicionário (001, 010) | aberta: mantido o teto de 500 g |

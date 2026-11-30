@@ -17,6 +17,12 @@ A partir de 6 dias de dados de um participante (D1 a D6), o sistema recomenda um
 - **RNA (simulador):** uma MLP que prevê a glicose média de um dia a partir dos dias anteriores, do comportamento daquele dia e dos dados clínicos do participante.
 - **AG (recomendador):** busca o plano de alimentação e atividade para D7 a D9 que leva à menor glicose prevista no D9, sem se afastar demais dos hábitos da pessoa.
 
+Como os seis dias observados entram no sistema:
+
+- **Hábito:** média de D1 a D6 de cada variável de comportamento (decisão 010). É dele que saem os limites dos genes do AG.
+- **Glicose:** a rede vê a média dos 3 dias anteriores ao dia que prevê, então no D7 ela usa D4 a D6 (decisão 012). Cada dia anterior a mais custa um exemplo por participante, e o teste com 2 e 3 dias mostrou que 3 já ancoram o encadeamento até o D9.
+- **Participantes:** o dataset tem 45. Ficam 42 depois da EDA (sem 007, 018 e 026, por falhas no arquivo ou no sensor; ver [docs/eda_relatorio.md](docs/eda_relatorio.md)) e 40 na RNA (sem 016 e 019, com fibra impossível; decisão 001).
+
 ## Progresso atual
 
 > **Para ver os resultados de uma vez:** [notebooks/07_resultados.ipynb](notebooks/07_resultados.ipynb) junta os números principais, os gráficos com a interpretação de cada um, um seletor para ver cada participante e as conclusões. As decisões do projeto, com alternativas e justificativas, estão em [docs/decisoes/](docs/decisoes/README.md).
@@ -75,11 +81,13 @@ Notebooks [05_ag.ipynb](notebooks/05_ag.ipynb) e [06_avaliacao.ipynb](notebooks/
 
 | | saudável | pré-diabetes | DM2 | todos |
 |---|---|---|---|---|
-| D9 habitual previsto (mg/dL) | 122,3 | 135,9 | 169,3 | 143,2 |
-| D9 recomendado previsto | 111,7 | 122,3 | 157,3 | 131,1 |
-| Efeito previsto | −10,5 | −13,5 | −12,0 | −12,0 |
+| D9 habitual previsto (mg/dL) | 122,3 | 135,8 | 169,3 | 143,2 |
+| D9 recomendado previsto | 112,7 | 123,1 | 158,3 | 132,1 |
+| Efeito previsto | −9,6 | −12,7 | −11,0 | −11,1 |
 
-96% dos genes terminam nos limites. O plano reduz carboidrato e gordura, aumenta proteína e atividade e, de forma contraintuitiva, reduz a fibra e atrasa a última refeição. Travar essas duas variáveis no hábito leva o efeito para −10,6 mg/dL. O efeito é previsto, não causal.
+A fitness é o D9 previsto mais uma penalidade pela distância ao hábito (10 mg/dL), e com ela 61% dos genes terminam nos limites (sem a penalidade, 97%). O plano aumenta proteína e atividade e reduz carboidrato e gordura. A fibra quase não muda (−10% em média), mas a última refeição ainda atrasa cerca de 0,6 h, uma direção contraintuitiva. Travar fibra e horário no hábito leva o efeito para −10,2 mg/dL. A mudança se concentra no D9 (distância ao hábito de 0,43, contra cerca de 0,25 em D7 e D8), então o plano ainda não é uma rotina estável para os três dias.
+
+O tamanho do efeito depende do X dos limites e do peso da penalidade: com metade do X, seria −5,1 mg/dL; sem a penalidade, −12,0 (`06_avaliacao`, seção 7). O efeito é previsto, não causal.
 
 ### ✅ Resultados
 
@@ -87,7 +95,7 @@ Notebook em [notebooks/07_resultados.ipynb](notebooks/07_resultados.ipynb): resu
 
 ## O que falta
 
-- [ ] Revisar os X dos limites, os parâmetros do AG e as penalidades da fitness
+- [x] Revisar os X dos limites, os parâmetros do AG e as penalidades da fitness (decisões 007 e 008)
 - [ ] **Bônus:** usar o AG para otimizar os hiperparâmetros da RNA
 - [ ] **Apresentação**
 
@@ -110,6 +118,7 @@ Makefile     roda os notebooks em ordem
    ```bash
    python3 -m venv .venv
    source .venv/bin/activate
+   pip install --upgrade pip
    pip install -r requirements.txt
    ```
 
@@ -128,4 +137,15 @@ Makefile     roda os notebooks em ordem
 
 ## Dados e licença
 
-Os dados são do [CGMacros](https://physionet.org/content/cgmacros/1.0.0/) (PhysioNet, v1.0.0), distribuído sob a licença [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Eles não fazem parte deste repositório e são usados apenas para fins acadêmicos. Ao usar os dados, cite o dataset conforme indicado na página do PhysioNet.
+Os dados são do [CGMacros](https://physionet.org/content/cgmacros/1.0.0/) (PhysioNet, v1.0.0, acesso aberto), distribuído sob a licença [Creative Commons Attribution-NonCommercial-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0). Os dados brutos não fazem parte deste repositório e são usados apenas para fins acadêmicos. As datas do dataset foram deslocadas pelo PhysioNet para anonimização, então as datas das tabelas não são as datas reais da coleta.
+
+**Licenças deste repositório:**
+
+- **Código** (`src/`, `notebooks/`, `Makefile`): MIT, ver [LICENSE](LICENSE).
+- **Resultados** (`results/`): CC BY-NC-SA 4.0, ver [results/LICENSE.md](results/LICENSE.md). As tabelas e figuras derivam do CGMacros (por exemplo, a glicose média real de cada participante por dia), então seguem a licença do dataset: uso não comercial, com atribuição e com a mesma licença.
+
+**Como citar o dataset** (conforme a página do PhysioNet):
+
+- Gutierrez-Osuna, R., Kerr, D., Mortazavi, B., & Das, A. (2025). CGMacros: a scientific dataset for personalized nutrition and diet monitoring (version 1.0.0). *PhysioNet*. RRID:SCR_007345. https://doi.org/10.13026/3z8q-x658
+- Das, A., Kerr, D., Glanz, N., Bevier, W., Santiago, R., Gutierrez-Osuna, R., & Mortazavi, B. CGMacros: a scientific dataset for personalized nutrition and diet monitoring. *Scientific Data* (em revisão, segundo a página do PhysioNet).
+- Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. *Nature Health*. https://doi.org/10.1038/s44360-026-00096-z

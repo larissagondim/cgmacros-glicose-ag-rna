@@ -78,4 +78,4 @@ Testamos a gravação e a leitura das quatro tabelas, e todas voltam idênticas.
 - Como o `Amount Consumed` foi ignorado, uma refeição comida pela metade conta como inteira.
 - Os dados do participante vêm de um único exame, feito no início do estudo.
 
-Os dias D7 a D9 de cada participante também aparecem como exemplos de treino da rede. Quando o AG for recomendar algo para uma pessoa, a rede que ele consulta tem que ter sido treinada sem os dados dela, senão já "conhece" a glicose real do D9 e o resultado sai otimista. A validação por participante (GroupKFold) resolve isso, desde que seja usada também nessa hora.
+Os dias D7 a D9 de cada participante também aparecem como exemplos de treino da rede. Quando o AG for recomendar algo para uma pessoa, a rede que ele consulta tem que ter sido treinada sem os dados dela, senão já "conhece" a glicose real do D9 e o resultado sai otimista. A validação por participante (`LeaveOneGroupOut`, decisão 004) resolve isso, desde que seja usada também nessa hora.

@@ -2,7 +2,8 @@
 AG (recomendador): hábito, limites dos genes, simulador do D9 e evolução.
 
 Decisões aplicadas (docs/decisoes/):
-- 003: a fitness é a glicose média prevista no D9; o AG minimiza.
+- 003: a fitness é a glicose média prevista no D9, mais a penalidade de distância
+  ao hábito (008); o AG minimiza.
 - 007: limite de cada gene = ±X% do hábito ∩ faixa observada (treino) ∩ limite físico.
 - 008: 18 genes reais (COMPORTAMENTO × D7 a D9), torneio, elitismo,
   cruzamento aritmético e mutação gaussiana; valores cortados nos limites.
@@ -18,6 +19,7 @@ Funções:
 - faixa_observada(treino): percentis 1 e 99 de cada variável nos dados de treino.
 - limites(hab, faixa): limites inferior e superior dos 18 genes.
 - Simulador: prevê D7, D8 e D9 de uma população inteira de planos, encadeando os dias.
+- distancia_habito / criar_fitness: a penalidade e a fitness (D9 previsto + penalidade).
 - evoluir(fitness, inf, sup, semente): o AG.
 - genes_no_limite(plano, inf, sup): quais genes terminaram encostados num limite.
 """
@@ -51,6 +53,12 @@ P_CRUZAMENTO = 0.8
 P_MUTACAO = 0.1          # por gene
 SIGMA_MUTACAO = 0.10     # fração da amplitude (sup − inf) do gene
 
+# penalidade por distância ao hábito (decisão 008): a fitness soma
+# PESO_DISTANCIA × distância média normalizada, em mg/dL. Levar todos os genes
+# do hábito até o limite custa cerca de PESO_DISTANCIA / 2, então uma mudança só
+# compensa se a rede prever ganho maior que esse custo. Teste em 06_avaliacao (seção 7).
+PESO_DISTANCIA = 10.0
+
 # coloca o hábito como um dos indivíduos iniciais: o AG parte de "não mudar nada"
 # e, com o elitismo, nunca termina com um plano previsto pior que o habitual
 INCLUIR_HABITO = True
@@ -69,8 +77,10 @@ def faixa_observada(treino, percentis=PERCENTIS):
     return pd.DataFrame(q.T, index=COMPORTAMENTO, columns=['inf', 'sup'])
 
 
-def limites(hab, faixa):
+def limites(hab, faixa, fator=1.0):
     """Limites dos 18 genes: ±X do hábito ∩ faixa observada ∩ limite físico (decisão 007).
+
+    `fator` multiplica todos os X (só para o teste de sensibilidade; o padrão é 1).
 
     Se a interseção de uma variável ficar vazia, o gene é fixado no valor da
     faixa observada mais próximo do hábito. Devolve (inf, sup, avisos), com
@@ -80,9 +90,9 @@ def limites(hab, faixa):
     for var in COMPORTAMENTO:
         h = hab[var]
         if var in X_HORAS:
-            a, b = h - X_HORAS[var], h + X_HORAS[var]
+            a, b = h - fator * X_HORAS[var], h + fator * X_HORAS[var]
         else:
-            a, b = h * (1 - X_PCT[var]), h * (1 + X_PCT[var])
+            a, b = h * (1 - fator * X_PCT[var]), h * (1 + fator * X_PCT[var])
         lo = max(a, faixa.loc[var, 'inf'], FISICO[var][0])
         hi = min(b, faixa.loc[var, 'sup'], FISICO[var][1])
         if lo > hi:
@@ -144,6 +154,24 @@ class Simulador:
 
     def d9(self, planos):
         return self.prever(planos)[:, -1]
+
+
+def distancia_habito(planos, plano_hab, inf, sup):
+    """Distância média de cada plano ao hábito, em fração da amplitude de cada gene (0 a 1).
+
+    planos: (P, 18). Genes com amplitude zero (travados) não contam distância.
+    """
+    planos = np.atleast_2d(np.asarray(planos, float))
+    amp = np.asarray(sup, float) - np.asarray(inf, float)
+    amp = np.where(amp > 0, amp, np.inf)
+    return np.mean(np.abs(planos - np.asarray(plano_hab, float)) / amp, axis=1)
+
+
+def criar_fitness(sim, plano_hab, inf, sup, peso=PESO_DISTANCIA):
+    """Fitness que o AG minimiza: D9 previsto + peso × distância ao hábito (decisão 008)."""
+    def fitness(planos):
+        return sim.d9(planos) + peso * distancia_habito(planos, plano_hab, inf, sup)
+    return fitness
 
 
 def evoluir(fitness, inf, sup, semente, inicial=None, populacao=POPULACAO, geracoes=GERACOES,

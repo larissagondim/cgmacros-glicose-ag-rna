@@ -15,7 +15,7 @@
 | Cruzamento | Aritmético                                                                 |
 | Mutação    | Gaussiana                                                                  |
 | Limites    | Decisão 007 (valores cortados nos limites)                                 |
-| Fitness    | Menor glicose prevista no D9, mais penalidades (a definir) - o AG minimiza |
+| Fitness    | Glicose prevista no D9 + 10 × distância ao hábito - o AG minimiza          |
 
 - As 6 variáveis são as de `COMPORTAMENTO`: carboidrato, proteína,
   gordura, fibra, atividade e horário da última refeição.
@@ -85,18 +85,35 @@
 
 ## Pendências
 
-1. Tamanho da população e número de gerações.
-2. Taxas de cruzamento e de mutação, e o desvio da mutação gaussiana.
-3. Tamanho do torneio e quantos indivíduos o elitismo preserva.
-4. Critério de parada (gerações fixas ou estagnação).
-5. Penalidades da fitness: por exemplo, por distância ao hábito
-   e por discordância entre as redes (decisão 002).
+Resolvidas em 30/11/2026 (`06_avaliacao`, seção 7; relatório, seção 5.3):
+
+1. ~~População e gerações~~: 100 e 200. População 30 dá o mesmo efeito, e
+   com 100 gerações o efeito fica a 0,05 mg/dL; mantidos porque custam 27 s.
+2. ~~Taxas~~: cruzamento 0,8, mutação 0,1 por gene, desvio de 10% da amplitude.
+   Sem cruzamento ou com mutação 0,3, o efeito é o mesmo.
+3. ~~Torneio e elitismo~~: 3 e 2.
+4. ~~Parada~~: 200 gerações fixas (99% da melhora até a geração 67, na mediana).
+5. ~~Penalidades~~: **distância ao hábito**, com peso 10 mg/dL
+   (`ag.PESO_DISTANCIA`). Distância = média, nos 18 genes, de
+   |gene − hábito| / largura do limite.
+
+   | Peso | Efeito (mg/dL) | Genes no limite |
+   |------|----------------|-----------------|
+   |  0   |     −12,0      |       97%       |
+   |  5   |     −11,8      |       79%       |
+   | **10** |   **−11,1**    |     **61%**     |
+   |  20  |      −9,6      |       40%       |
+
+   Com ela, a fibra deixa de ir ao mínimo e quase não muda (−10%, só no D9). O jantar mais
+   tarde continua (+0,6 h). A penalidade por **discordância entre as redes**
+   foi testada e descartada: as 5 redes quase não discordam (≈0,3 mg/dL).
 
 ---
 
 ## Registro da decisão
 
-- [x] Genes reais, torneio, elitismo, cruzamento aritmético, mutação gaussiana
+- [x] Genes reais, torneio, elitismo, cruzamento aritmético, mutação gaussiana;
+      penalidade de distância ao hábito com peso 10 (30/11/2026)
 - [ ] Codificação binária
 - [ ] Seleção por roleta
 - [ ] Cruzamento uniforme
