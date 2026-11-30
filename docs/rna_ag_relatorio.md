@@ -100,12 +100,12 @@ Nenhuma interseção de limites ficou vazia.
 |---|---|
 | carboidrato | limite inferior (74%) |
 | proteína | limite superior (94%) |
-| gordura | meio, perto do hábito (59%); limite inferior (41%) |
-| fibra | meio, perto do hábito (85%) |
+| gordura | meio (59%), mudando sobretudo no D9; limite inferior (41%) |
+| fibra | meio (85%); quase não muda, só no D9 (−10% em média) |
 | atividade | limite superior (92%) |
 | horário da última refeição | meio (52%); limite superior, mais tarde (45%) |
 
-Carboidrato ↓, gordura ↓, proteína ↑ e atividade ↑ fazem sentido clínico e batem com a EDA. Sem a penalidade, a fibra ia ao mínimo em 97% dos genes; com ela, fica no hábito, porque a relação da fibra com a glicose é fraca e a mudança não compensa o custo. O **jantar mais tarde** continua (+0,6 h em média) e é provavelmente um artefato: uma refeição tarde joga parte da subida da glicose para depois da meia-noite, e no D9 esse dia seguinte não é medido.
+Carboidrato ↓, gordura ↓, proteína ↑ e atividade ↑ fazem sentido clínico e batem com a EDA. Sem a penalidade, a fibra ia ao mínimo em 97% dos genes; com ela, quase não muda (−10% em média, só no D9), porque a relação da fibra com a glicose é fraca e a mudança não compensa o custo. O **jantar mais tarde** continua (+0,6 h em média) e é provavelmente um artefato: uma refeição tarde joga parte da subida da glicose para depois da meia-noite, e no D9 esse dia seguinte não é medido.
 
 **A mudança se concentra no D9:** distância ao hábito de 0,43, contra 0,25 em D7 e 0,26 em D8. O horário quase não muda em D7 (0,13) e vai quase ao limite no D9 (0,47); o carboidrato também muda mais no D9 (0,49 × 0,33), e gordura e fibra praticamente só mudam no D9. Proteína e atividade mudam igual nos três dias. A penalidade cobra cada mudança do mesmo jeito, e o AG prefere gastá-la no dia que a fitness mede. O plano não é uma rotina estável, e o jantar tarde concentrado no D9 reforça a hipótese de artefato do horizonte.
 
