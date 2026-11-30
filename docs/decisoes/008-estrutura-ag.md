@@ -104,7 +104,7 @@ Resolvidas em 30/11/2026 (`06_avaliacao`, seção 7; relatório, seção 5.3):
    | **10** |   **−11,1**    |     **61%**     |
    |  20  |      −9,6      |       40%       |
 
-   Com ela, a fibra deixa de ir ao mínimo e fica no hábito. O jantar mais
+   Com ela, a fibra deixa de ir ao mínimo e quase não muda (−10%, só no D9). O jantar mais
    tarde continua (+0,6 h). A penalidade por **discordância entre as redes**
    foi testada e descartada: as 5 redes quase não discordam (≈0,3 mg/dL).
 

@@ -9,6 +9,11 @@
 >   (MAE 8,51 × 8,43). A rede final usa busca aninhada sobre uma grade fixa
 >   (`rna.GRADE`: lbfgs, 8 ou 16 neurônios, alpha de 1 a 30), e escolheu alpha = 10.
 > - Resultados em `docs/rna_ag_relatorio.md` e `notebooks/07_resultados.ipynb`.
+>
+> **Atualização (30/11/2026), revisão do AG:** os X dos limites e os parâmetros do AG
+> foram testados e mantidos; a fitness ganhou a penalidade de distância ao hábito
+> (peso 10 mg/dL). Na seção 5, as linhas do AG e os X passam a valer como definitivos
+> (relatório, seção 5.3).
 
 ---
 
@@ -115,7 +120,7 @@ e trabalha com 40. Depois do filtro: `dias` 470, `blocos` 360,
 | Checagem do otimismo | regressão linear sem o participante                  |    006    |
 | Dias atípicos        | manter o teto de 500 g de carboidrato                |    010    |
 
-X dos limites, por variável (provisório, baseado na variação diária típica):
+X dos limites, por variável (baseado na variação diária típica; revisado e mantido em 30/11/2026):
 
 |        Variável        |               X             |
 |------------------------|-----------------------------|
@@ -127,9 +132,9 @@ X dos limites, por variável (provisório, baseado na variação diária típica
 | `hora_ultima_refeicao` | ±1,2 h (em horas, não em %) |
 
 Limites físicos: gramas e kcal ≥ 0; horário entre 0 e 24 h.
-Caso a tratar (provisório): se a interseção dos limites for vazia, fixar o
+Caso a tratar: se a interseção dos limites for vazia, fixar o
 gene no valor da faixa observada mais próximo do hábito e registrar o `pid`
-e a variável. Não ocorre com 40 participantes e os valores provisórios.
+e a variável. Não ocorre com 40 participantes e estes valores.
 
 ---
 

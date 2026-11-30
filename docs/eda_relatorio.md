@@ -93,7 +93,7 @@ A glicose média diária varia cerca de 30 mg/dL entre todas as pessoas-dia, mas
 
 Por causa do paradoxo de Simpson, a rede precisa saber de quem está falando. Ela vai receber a glicose dos dias anteriores e os dados do `bio.csv`. Sem isso, poderia aprender que mais carboidrato baixa a glicose, e o AG, que segue o que a rede prevê, acabaria recomendando comer mais carboidrato.
 
-A validação também precisa separar pessoas. Se dias do mesmo participante estivessem no treino e no teste, a rede acertaria só por reconhecer quem é, e o erro pareceria menor do que é. Por isso vamos usar validação por participante (GroupKFold).
+A validação também precisa separar pessoas. Se dias do mesmo participante estivessem no treino e no teste, a rede acertaria só por reconhecer quem é, e o erro pareceria menor do que é. Por isso vamos usar validação por participante (na RNA, `LeaveOneGroupOut`: um participante de fora por vez, decisão 004).
 
 O ponto de comparação certo para a rede é aquele palpite de "hoje igual a ontem": ela só é útil se errar menos que 8,1 mg/dL. Comparar com a média geral faria qualquer modelo parecer bom.
 
