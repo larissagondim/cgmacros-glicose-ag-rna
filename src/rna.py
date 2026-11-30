@@ -235,5 +235,9 @@ def salvar_modelos(modelos, nome, pasta=MODELOS):
 
 
 def carregar_modelo(pid, nome, pasta=MODELOS):
-    """{'rna': Conjunto, 'linear': Pipeline, 'hiper', 'colunas'} treinados sem `pid`."""
+    """{'rna': Conjunto, 'linear': Pipeline, 'hiper', 'colunas'} treinados sem `pid`.
+
+    Atenção: joblib usa pickle, e abrir um arquivo adulterado executa código.
+    Carregue só redes geradas pelo próprio 03_rna, nunca arquivos recebidos prontos.
+    """
     return joblib.load(pasta / f'{nome}_pid{pid:03d}.joblib')
