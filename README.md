@@ -73,11 +73,11 @@ MAE em mg/dL: persistência 8,04, regressão linear 7,34 e RNA 7,40. A rede bate
 
 ### ✅ Backpropagation
 
-Notebook em [notebooks/04_backprop.ipynb](notebooks/04_backprop.ipynb): a mesma rede escrita do zero em numpy (passo para a frente, perda, backpropagation e Adam), com o gradiente conferido pela derivada numérica. Validada como no `03_rna`, erra 7,41 mg/dL contra 7,40 do `MLPRegressor`.
+Notebook em [notebooks/04_backprop.ipynb](notebooks/04_backprop.ipynb): a mesma rede escrita do zero em numpy (passo para a frente, perda, backpropagation e Adam), com o gradiente conferido pela derivada numérica. Validada como no `03_rna`, erra 7,41 mg/dL contra 7,40 do `MLPRegressor`. Relatório em [docs/backprop_relatorio.md](docs/backprop_relatorio.md).
 
 ### ✅ AG e avaliação
 
-Notebooks [05_ag.ipynb](notebooks/05_ag.ipynb) e [06_avaliacao.ipynb](notebooks/06_avaliacao.ipynb), funções em [src/ag.py](src/ag.py) e relatório da RNA, do AG e da avaliação em [docs/rna_ag_relatorio.md](docs/rna_ag_relatorio.md).
+Notebooks [05_ag.ipynb](notebooks/05_ag.ipynb) e [06_avaliacao.ipynb](notebooks/06_avaliacao.ipynb), funções em [src/ag.py](src/ag.py) e relatório da RNA, do AG e da avaliação em [docs/rna_ag_relatorio.md](docs/rna_ag_relatorio.md). Cada notebook tem também o seu relatório: [docs/ag_relatorio.md](docs/ag_relatorio.md) e [docs/avaliacao_relatorio.md](docs/avaliacao_relatorio.md).
 
 | | saudável | pré-diabetes | DM2 | todos |
 |---|---|---|---|---|
@@ -91,7 +91,9 @@ O tamanho do efeito depende do X dos limites e do peso da penalidade: com metade
 
 ### ✅ Resultados
 
-Notebook em [notebooks/07_resultados.ipynb](notebooks/07_resultados.ipynb): resume a RNA, o AG e a avaliação num lugar só, interpreta cada resultado, tem um seletor de participante e termina com as conclusões, as limitações e os próximos passos. As figuras ficam salvas em `results/figures/resultados_*.png`.
+Notebook em [notebooks/07_resultados.ipynb](notebooks/07_resultados.ipynb): resume a RNA, o AG e a avaliação num lugar só, interpreta cada resultado, tem um seletor de participante e termina com as conclusões, as limitações e os próximos passos. As figuras ficam salvas em `results/figures/resultados_*.png`. Relatório em [docs/resultados_relatorio.md](docs/resultados_relatorio.md).
+
+Para apresentar: [notebooks/08_apresentacao.ipynb](notebooks/08_apresentacao.ipynb) mostra só os resultados e as conclusões, na ordem da apresentação, com um texto curto explicando cada tabela e figura. Ele só lê as tabelas e as redes já geradas (roda depois de `make`).
 
 ## O que falta
 
